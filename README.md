@@ -66,6 +66,17 @@ python -m pytest tests -q
 
 Generators live in `radar/documentos.py`; `radar/tc_analise.py` produces the critical Court of Accounts analysis. The companion Claude skills (`licitacao-14133`, `auditoria-licitacao-14133`, `revisao-estilistica-formal`) extend these generators with full LLM-assisted drafting.
 
+## Claude skills / Skills do Claude
+
+**EN** — The [`skills/`](./skills) folder ships two Claude skills (Claude Code, Claude Desktop or claude.ai) built on the same legal base:
+
+- [`licitacao-14133`](./skills/licitacao-14133): drafts ETP, Risk Map, TR, Edital, contract and price-registration minutes, legal opinion, impugnation reply, appeal analysis and diligence letters from a DFD and a price survey.
+- [`auditoria-licitacao-14133`](./skills/auditoria-licitacao-14133): audits bidding documents and lists every flaw (contradictions, wrong cross-references, revoked citations, copied templates), plus a Court of Accounts (TCM/TCE/TCU) critical analysis.
+
+**PT-BR** — A pasta [`skills/`](./skills) traz duas skills do Claude: uma gera os documentos do processo (ETP, Mapa de Riscos, TR, Edital, minutas, parecer, impugnação, recurso, ofício de diligência) e a outra audita editais e documentos conforme a Lei 14.133/2021. Para instalar no Claude Code, copie a pasta da skill para `~/.claude/skills/`. No Claude Desktop ou claude.ai, compacte a pasta em .zip e envie em Customize, Skills.
+
+> Generated documents are drafts. Legal review by the contracting body is always required. / Os documentos gerados são minutas e exigem revisão jurídica do órgão.
+
 ## Contributing / Contribuindo
 
 Pull requests are welcome. Please open an issue first to discuss what you would like to change. This project follows a TDD-first workflow.
