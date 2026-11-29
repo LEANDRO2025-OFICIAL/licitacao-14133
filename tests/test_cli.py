@@ -12,6 +12,6 @@ def test_cli_docs(capsys):
 
 
 def test_cli_tc_analise(capsys):
-    assert main(["tc-analise", "--orgao", "Município de Antônio João/MS"]) == 0
+    assert main(["tc-analise", "--orgao", "Município de Exemplo/MS"]) == 0
     out = capsys.readouterr().out
-    assert "Tribunal de Contas Municipal" in out
+    assert "Tribunal de Contas do Estado (TCE-MS)" in out

@@ -5,7 +5,7 @@ description = "CLI Python open-source que gera documentos do processo licitatori
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Leandro Santos", email = "leowizz70@gmail.com" }]
+authors = [{ name = "LS AGI Brasil", email = "lslicitacoes22@gmail.com" }]
 
 [project.scripts]
 licitacao-14133 = "radar.cli:main"

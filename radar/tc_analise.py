@@ -1,16 +1,17 @@
 """Análise crítica do Tribunal de Contas aplicável ao órgão.
 
-`analise_critica` devolve os pontos que o tribunal de contas correto
-(Tribunal de Contas Municipal, Tribunal de Contas do Estado ou Tribunal de
-Contas da União) costuma apontar em processos licitatórios: um catálogo base
-com pontos específicos por nível.
+`analise_critica` devolve o tribunal de contas competente (pela UF do órgão,
+quando informada) e uma lista de verificação de pontos que os tribunais
+costumam examinar, cada um com o dispositivo legal correspondente. Os
+fundamentos citam apenas a Lei nº 14.133/2021, a LC nº 123/2006, a LGPD e a
+Constituição; não há citação de acórdão ou súmula.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from radar.entidade import TipoEntidade, nivel_tribunal_de_contas
+from radar.entidade import TipoEntidade, tribunal_competente
 
 
 @dataclass(frozen=True)
@@ -32,33 +33,38 @@ def _pontos_base() -> list[PontoCritico]:
     return [
         PontoCritico(
             "tc-01",
-            "Definir o prazo de pagamento coerente e uniforme entre EDITAL, TR, Minuta e Contrato.",
-            "Arts. 5º e 9º da Lei nº 14.133/2021; §2º do Art. 2º do Regulamento do Decreto nº 944/2017.",
+            "Prazo e condições de pagamento idênticos no edital, no termo de referência e na minuta de contrato.",
+            "Art. 25, caput, da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-02",
-            "Exigir justificativa técnica e econômica da residência terceirizada e do não parcelamento.",
-            "Arts. 33 a 35 da Lei nº 14.133/2021; Súmula 2/11 do TJU; Arts. 47 a 49 da LC nº 123/2006.",
+            "Justificativa técnica e econômica para o parcelamento ou não do objeto, com o tratamento diferenciado a ME e EPP.",
+            "Art. 18, §1º, VIII, e Art. 40, V, b, da Lei nº 14.133/2021; Arts. 47 a 49 da LC nº 123/2006.",
         ),
         PontoCritico(
             "tc-03",
-            "Acompanhar os flares cíclicos e a conformidade das cláusulas de monitoramento do contrato.",
-            "Art. 20 da Lei nº 14.133/2021; Acórdão 6.225/92 do TCU.",
+            "Estimativa de preço baseada em fontes diversificadas, com memória de cálculo no processo.",
+            "Art. 18, §1º, VI, e Art. 23 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-04",
-            "Enumerar as cláusulas LGPD quando houver dados pessoais ou obras artísticas do cliente.",
-            "Resolução CGSN nº 45/2022; Lei complementar federal nº 271/2020.",
+            "Quando o órgão tiver Plano de Contratações Anual, demonstração de que a contratação está prevista nele.",
+            "Art. 12, VII, e Art. 18, §1º, II, da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-05",
-            "Determinar a provisão de registros e a realização do ato de abertura pela Administração.",
-            "Arts. 28 e 29 da Lei nº 14.133/2021.",
+            "Índice de reajuste previsto no edital, com data-base vinculada ao orçamento estimado.",
+            "Art. 25, §7º, da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-06",
-            "Regular o reembolso de despesas antecipadas e as reservas para possíveis acordos de prestação de contas.",
-            "Arts. 10 e 18 da Lei nº 14.133/2021.",
+            "Controle prévio de legalidade do edital e da minuta pelo órgão de assessoramento jurídico.",
+            "Art. 53 da Lei nº 14.133/2021.",
+        ),
+        PontoCritico(
+            "tc-07",
+            "Cláusulas de proteção de dados quando o contrato envolver tratamento de dados pessoais.",
+            "Arts. 7º e 23 da Lei nº 13.709/2018, a LGPD.",
         ),
     ]
 
@@ -67,18 +73,18 @@ def _pontos_municipal() -> list[PontoCritico]:
     return [
         PontoCritico(
             "tc-m01",
-            "Acompanhar cotidianamente os contratos já assinados, com auditoria periódica dos desembolsos.",
-            "Exigência comum dos Tribunais de Contas Municipais sobre monitoramento de contratos.",
+            "Designação formal de fiscal e gestor do contrato, com segregação de funções.",
+            "Art. 7º, §1º, e Art. 117 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-m02",
-            "Exigir a ficha de preços com preço unitário e justificativa de quantidade aprovada no EDITAL.",
-            "Súmula 2/11 do TJU; Art. 3º do Regulamento do Decreto nº 7.848/12.",
+            "Divulgação do edital e do contrato no Portal Nacional de Contratações Públicas, condição de eficácia do contrato.",
+            "Arts. 54 e 94 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-m03",
-            "Averbar reservas para acordo de prestação de contas no prazo estipulado pelo contrato.",
-            "Requerimento de acordo de prestação de contas previsto no Art. 10 da Lei nº 14.133/2021.",
+            "Extrato do edital no diário oficial e em jornal de grande circulação, além do PNCP.",
+            "Art. 54, §1º, da Lei nº 14.133/2021.",
         ),
     ]
 
@@ -87,18 +93,13 @@ def _pontos_estadual() -> list[PontoCritico]:
     return [
         PontoCritico(
             "tc-e01",
-            "Verificar a conformidade com o Acórdão do TJU que determina a existência de preço menor na época da licitação.",
-            "Acórdão 2.289/2016 do TJU (Súmula 2/11); §2º do Art. 2º do Regulamento do Decreto nº 944/2017.",
+            "Matriz de alocação de riscos, obrigatória em obras e serviços de grande vulto e nas contratações integrada e semi-integrada.",
+            "Art. 22, §3º, da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-e02",
-            "Acompanhar a verificação da conformidade das cláusulas que não constaram do edital, sem alteração do objeto.",
-            "Súmula 2/11 do TJU; Arts. 2º e 3º do Regulamento do Decreto nº 944/2017.",
-        ),
-        PontoCritico(
-            "tc-e03",
-            "Exigir a condição de menor valor de mercado nas licitações de prazo de prova, se houver.",
-            "Súmula 2/11 do TJU; Norma técnica do TJU sobre prazo de prova.",
+            "Exigências de qualificação técnica restritas ao rol legal e ao indispensável à execução.",
+            "Art. 67 da Lei nº 14.133/2021; Art. 37, XXI, da Constituição Federal.",
         ),
     ]
 
@@ -107,15 +108,25 @@ def _pontos_federal() -> list[PontoCritico]:
     return [
         PontoCritico(
             "tc-u01",
-            "Exigir a autorização prévia dos mísicos de alteração contratual acordada pelo TCU.",
-            "Acórdão 191/68 e Acórdão 215/73 do TCU, nos termos do Art. 21 da Lei nº 14.133/2021.",
+            "Recebimento provisório e definitivo do objeto, com termo circunstanciado.",
+            "Art. 140 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-u02",
-            "Acompanhar o descumprimento da obrigação de prestação de contas e as irregularidades de pagamento.",
-            "Acórdãos 6.833/89 e 6.864/89 do TCU sobre cancelar por descumprimento de obrigações do contrato.",
+            "Gestão de riscos e controle preventivo em linhas de defesa.",
+            "Art. 169 da Lei nº 14.133/2021.",
         ),
     ]
+
+
+_AVISO = (
+    "Lista de verificação de pontos recorrentes, não exaustiva. "
+    "Confira a jurisprudência e as normas próprias do tribunal antes de concluir o processo."
+)
+_TCU_REPASSE = (
+    "Recursos federais repassados por convênio ou transferência voluntária "
+    "também ficam sob fiscalização do TCU (Art. 71, VI, da Constituição Federal)."
+)
 
 
 def analise_critica(entidade: TipoEntidade, dados: dict | None = None) -> AnaliseTC:
@@ -128,8 +139,14 @@ def analise_critica(entidade: TipoEntidade, dados: dict | None = None) -> Analis
         pontos += _pontos_estadual()
     else:
         pontos += _pontos_federal()
+    observacoes = [_AVISO]
+    if entidade is not TipoEntidade.FEDERAL:
+        observacoes.append(_TCU_REPASSE)
     return AnaliseTC(
         entidade=entidade,
-        tribunal_de_contas=nivel_tribunal_de_contas(entidade),
+        tribunal_de_contas=tribunal_competente(
+            entidade, dados.get("orgao"), dados.get("uf")
+        ),
         pontos=pontos,
+        observacoes=observacoes,
     )

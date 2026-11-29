@@ -1,81 +1,83 @@
-# licitacao-14133 — Open-source Brazilian public procurement document generator
+# licitacao-14133
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
+[![CI](https://github.com/LEANDRO2025-OFICIAL/licitacao-14133/actions/workflows/ci.yml/badge.svg)](https://github.com/LEANDRO2025-OFICIAL/licitacao-14133/actions/workflows/ci.yml)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1e3a7b)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1e3a7b)
 
-> **EN** — Open-source CLI that generates the full document set of a Brazilian public procurement process (DFD, ETP, TR, Edital, contract minutes, registration minutes, opinion, impugnation reply, resource/counter-appeal analysis) under **Law 14.133/2021**, and runs a critical analysis of the applicable Court of Accounts (TCE) jurisprudence for the contracting body. Maintained by [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
+<p><a href="#português">Português</a> &nbsp;|&nbsp; <a href="#english">English</a></p>
 
-> **PT-BR** — CLI open-source que gera o conjunto completo de documentos do processo licitatório brasileiro (DFD, ETP, TR, Edital, minuta de contrato, minuta de ata, sugestão de parecer, resposta de impugnação, análise de recurso e contraposições) conforme a **Lei 14.133/2021**, e executa análise crítica da jurisprudência do Tribunal de Contas aplicável ao órgão contratante. Mantido por [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
+---
 
-## Why this matters / Por que importa
+## Português
 
-Brazilian public procurement (licitações) is governed by Law 14.133/2021 and supervised by three tiers of Courts of Accounts (TCM, TCE, TCU). Every contracting body — from small municipalities to federal agencies — must produce a large, highly standardized set of documents (DFD, ETP, TR, Edital, contract minutes, …) and survive external audit. Most of this work is still done by hand, inconsistently, which is a major source of irregularities flagged by the Courts of Accounts.
+Linha de comando que monta a estrutura dos documentos de uma contratação pública pela **Lei nº 14.133/2021** e indica o tribunal de contas competente para o órgão, com uma lista de verificação dos pontos que esses tribunais costumam examinar.
 
-This tool automates the generation of those documents from a small JSON input and produces a critical review aligned with the jurisprudence of the **applicable** Court of Accounts for the contracting body, reducing errors, audit findings and rework for public managers, procurement agents and bidding companies.
+Feito para o servidor de prefeitura pequena que monta o processo sozinho: em vez de partir de um modelo copiado de outro órgão, ele parte de uma estrutura que segue a ordem dos incisos da lei.
 
-## Features / Funcionalidades
+### O que faz
 
-- Generates 9 document types: DFD, ETP, TR, Edital, Minuta de Contrato, Minuta de Ata de Registro, Sugestão de Parecer, Resposta de Impugnação, Análise e Decisão de Recurso e Contraposições.
-- Detects the applicable Court of Accounts (TCM / TCE / TCU) for the contracting body.
-- Produces a critical TC-style analysis pointing out typical irregularities.
-- Pure Python 3.10+, no external runtime dependencies.
-- Fully tested (pytest).
+| Comando | Resultado |
+| --- | --- |
+| `radar gerar etp --dados processo.json` | Estudo Técnico Preliminar na ordem do Art. 18, §1º, com os campos do processo já preenchidos e marcações `[PREENCHER]` onde falta informação. |
+| `radar gerar tr`, `edital`, `dfd`, `minuta-contrato`, `minuta-ata` | Demais peças da fase preparatória e do contrato. |
+| `radar gerar sugestao-parecer`, `resposta-impugnacao`, `analise-recurso-contraposicoes` | Peças de resposta e de controle. |
+| `radar tc-analise --orgao "Município de Exemplo/MS"` | Tribunal de contas competente e pontos a verificar, cada um com o dispositivo legal. |
 
-## Quick start / Início rápido
+### Tribunal competente
+
+O tribunal é escolhido pelo nível do órgão e pela UF:
+
+- Órgão federal: TCU.
+- Órgão estadual: TCE da UF (TCDF no Distrito Federal).
+- Município: em regra o TCE da UF. Os municípios de São Paulo e do Rio de Janeiro têm tribunal próprio (TCM-SP e TCM-RJ), e os da Bahia, de Goiás e do Pará são fiscalizados pelo tribunal estadual dos municípios (TCM-BA, TCM-GO e TCM-PA).
+- Quando há recurso federal repassado ao município, a saída lembra que o TCU também fiscaliza.
+
+Os fundamentos citam só a Lei nº 14.133/2021, a LC nº 123/2006, a LGPD e a Constituição, conferidos no texto da lei. Um teste impede que entre citação de acórdão, súmula ou decreto sem conferência.
+
+### Exemplo
+
+```console
+$ radar tc-analise --orgao "Município de Exemplo/MS"
+# Análise crítica do tribunal de contas competente
+
+**Órgão:** Município de Exemplo/MS
+**Tribunal de Contas:** Tribunal de Contas do Estado (TCE-MS)
+
+## Pontos a verificar
+
+- tc-01: Prazo e condições de pagamento idênticos no edital, no termo de referência e na minuta de contrato. (Art. 25, caput, da Lei nº 14.133/2021.)
+- tc-02: Justificativa técnica e econômica para o parcelamento ou não do objeto, com o tratamento diferenciado a ME e EPP. (Art. 18, §1º, VIII, e Art. 40, V, b, da Lei nº 14.133/2021; Arts. 47 a 49 da LC nº 123/2006.)
+...
+```
+
+### Instalação
 
 ```sh
 git clone https://github.com/LEANDRO2025-OFICIAL/licitacao-14133.git
 cd licitacao-14133
 python -m pip install -e .
+radar gerar etp --dados dados-exemplo.json
+python -m pytest -q
 ```
 
-Generate a document:
+Python 3.10 ou superior, sem dependências em tempo de execução.
 
-```sh
-licitacao-14133 gerar etp --dados dados.json
-# or
-radar gerar etp --dados dados.json
-```
+### Limites
 
-Example `dados.json`:
+Os documentos gerados são estrutura, não texto final: a justificativa da necessidade, as quantidades e a pesquisa de preços continuam sendo trabalho do órgão. A lista de pontos não é exaustiva e não substitui a consulta à jurisprudência e às normas do tribunal competente.
 
-```json
-{
-  "orgao": "Município de Antônio João/MS",
-  "objeto": "Suprimentos",
-  "modalidade": "Pregão",
-  "valor": "R$ 1.000.000,00",
-  "prazo": "90 dias",
-  "numero_processo": "000/2026"
-}
-```
+### Contato
 
-Critical Court of Accounts analysis:
+Projeto aberto da LS AGI Brasil, sob licença MIT. Outros projetos: [LS Busca](https://github.com/LEANDRO2025-OFICIAL/ls-busca) e [Fiscalize](https://github.com/LEANDRO2025-OFICIAL/fiscalize). Contato: **lslicitacoes22@gmail.com**.
 
-```sh
-licitacao-14133 tc-analise --orgao "Município de Antônio João/MS"
-```
+---
 
-Tests:
+## English
 
-```sh
-python -m pytest tests -q
-```
+Command-line tool that scaffolds the documents of a Brazilian public procurement under **Law 14.133/2021** and identifies the competent Court of Accounts for the contracting body, with a checklist of points those courts usually examine.
 
-## Document generation / Geração de documentos
+- `radar gerar <document>` builds the preliminary study (ETP), terms of reference, notice, contract and registration minutes, and response documents, following the order of the law's provisions, with `[PREENCHER]` markers where data is missing.
+- `radar tc-analise` picks the court by government level and state: TCU for federal bodies, the state TCE for state bodies and, as a rule, for municipalities, except São Paulo and Rio de Janeiro cities (own municipal courts) and Bahia, Goiás and Pará (state courts dedicated to municipalities).
+- Legal grounds cite only Law 14.133/2021, Complementary Law 123/2006, the LGPD and the Constitution. A test blocks unverified case-law citations.
 
-Generators live in `radar/documentos.py`; `radar/tc_analise.py` produces the critical Court of Accounts analysis. The companion Claude skills (`licitacao-14133`, `auditoria-licitacao-14133`, `revisao-estilistica-formal`) extend these generators with full LLM-assisted drafting.
-
-## Contributing / Contribuindo
-
-Pull requests are welcome. Please open an issue first to discuss what you would like to change. This project follows a TDD-first workflow.
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
-
-## Maintainer / Mantenedor
-
-Leandro Santos — [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL) — leowizz70@gmail.com
-
-Part of the **LS AGI BRASIL** GovTech initiative (open-sourcing Brazilian public-procurement tooling).
+Output is a scaffold, not a final text, and the checklist is not exhaustive. MIT License. Contact: **lslicitacoes22@gmail.com**.

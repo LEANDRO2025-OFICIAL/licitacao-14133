@@ -39,14 +39,14 @@ def cmd_tc_analise(
             dados = json.load(f)
     orgao_ref = orgao or dados.get("orgao", "[PREENCHER]")
     t = classificar_entidade(orgao_ref, entidade)
-    a = analise_critica(t, dados)
+    a = analise_critica(t, {**dados, "orgao": orgao_ref})
     linhas = [
-        "# Análise Crítica do TC aplicável",
+        "# Análise crítica do tribunal de contas competente",
         "",
         f"**Órgão:** {orgao_ref}",
         f"**Tribunal de Contas:** {a.tribunal_de_contas}",
         "",
-        "## Pontos que seriam apontados:",
+        "## Pontos a verificar",
         "",
     ]
     linhas += [f"- {p.id}: {p.descricao} ({p.fundamento})" for p in a.pontos]
