@@ -57,7 +57,11 @@ def classificar_entidade(
             return _VALORES[chave]
         raise ValueError(f"Entidade não reconhecida: {entidade!r}")
     org = _norm(orgao or "")
-    if any(k in org for k in ("federal", "nacional", "republica", "governo federal")):
+    federais = (
+        "federal", "nacional", "republica", "uniao", "ministerio",
+        "comando do exercito", "comando da marinha", "comando da aeronautica",
+    )
+    if any(k in org for k in federais):
         return TipoEntidade.FEDERAL
     if any(k in org for k in ("municipio", "municipal", "prefeitura")):
         return TipoEntidade.MUNICIPAL

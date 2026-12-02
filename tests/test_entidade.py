@@ -122,3 +122,12 @@ def test_estadual_federal_e_df():
 
 def test_sem_uf_volta_ao_nome_generico():
     assert tribunal_competente(M, "Município de Exemplo") == nivel_tribunal_de_contas(M)
+
+
+def test_ministerio_e_uniao_sao_federais():
+    from radar.entidade import TipoEntidade, classificar_entidade
+
+    assert classificar_entidade("Ministério da Saúde") is TipoEntidade.FEDERAL
+    assert classificar_entidade("Advocacia-Geral da União") is TipoEntidade.FEDERAL
+    assert classificar_entidade("Comando do Exército") is TipoEntidade.FEDERAL
+    assert classificar_entidade("Secretaria de Estado de Saúde/MS") is TipoEntidade.ESTADUAL
