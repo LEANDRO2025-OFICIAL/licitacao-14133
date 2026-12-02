@@ -4,6 +4,10 @@
 (Tribunal de Contas Municipal, Tribunal de Contas do Estado ou Tribunal de
 Contas da União) costuma apontar em processos licitatórios: um catálogo base
 com pontos específicos por nível.
+
+Regra do catálogo: só entra fundamento que possa ser conferido na fonte
+oficial (artigo de lei ou súmula identificada). Na dúvida, o ponto cita
+apenas o artigo da Lei nº 14.133/2021 ou fica sem acórdão.
 """
 
 from __future__ import annotations
@@ -33,32 +37,32 @@ def _pontos_base() -> list[PontoCritico]:
         PontoCritico(
             "tc-01",
             "Definir o prazo de pagamento coerente e uniforme entre EDITAL, TR, Minuta e Contrato.",
-            "Arts. 5º e 9º da Lei nº 14.133/2021; §2º do Art. 2º do Regulamento do Decreto nº 944/2017.",
+            "Art. 92, V e VI, e art. 141 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-02",
-            "Exigir justificativa técnica e econômica da residência terceirizada e do não parcelamento.",
-            "Arts. 33 a 35 da Lei nº 14.133/2021; Súmula 2/11 do TJU; Arts. 47 a 49 da LC nº 123/2006.",
+            "Exigir justificativa técnica e econômica para o parcelamento ou não do objeto e conferir o tratamento diferenciado a ME/EPP.",
+            "Art. 18, §1º, VIII, art. 40, V, 'b', e art. 47, II, da Lei nº 14.133/2021; Súmula TCU nº 247; arts. 47 a 49 da LC nº 123/2006.",
         ),
         PontoCritico(
             "tc-03",
-            "Acompanhar os flares cíclicos e a conformidade das cláusulas de monitoramento do contrato.",
-            "Art. 20 da Lei nº 14.133/2021; Acórdão 6.225/92 do TCU.",
+            "Designar fiscal do contrato e conferir as cláusulas de gestão e fiscalização da execução.",
+            "Art. 117 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-04",
-            "Enumerar as cláusulas LGPD quando houver dados pessoais ou obras artísticas do cliente.",
-            "Resolução CGSN nº 45/2022; Lei complementar federal nº 271/2020.",
+            "Prever cláusulas de proteção de dados quando a execução envolver tratamento de dados pessoais.",
+            "Lei nº 13.709/2018 (LGPD).",
         ),
         PontoCritico(
             "tc-05",
-            "Determinar a provisão de registros e a realização do ato de abertura pela Administração.",
-            "Arts. 28 e 29 da Lei nº 14.133/2021.",
+            "Conferir a escolha da modalidade e o registro dos atos da sessão, preferencialmente em forma eletrônica.",
+            "Art. 17, §2º, e arts. 28 e 29 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-06",
-            "Regular o reembolso de despesas antecipadas e as reservas para possíveis acordos de prestação de contas.",
-            "Arts. 10 e 18 da Lei nº 14.133/2021.",
+            "Vedar o pagamento antecipado, salvo com justificativa prévia, previsão no edital e garantias.",
+            "Art. 145 da Lei nº 14.133/2021.",
         ),
     ]
 
@@ -67,18 +71,18 @@ def _pontos_municipal() -> list[PontoCritico]:
     return [
         PontoCritico(
             "tc-m01",
-            "Acompanhar cotidianamente os contratos já assinados, com auditoria periódica dos desembolsos.",
-            "Exigência comum dos Tribunais de Contas Municipais sobre monitoramento de contratos.",
+            "Acompanhar os contratos já assinados e observar a ordem cronológica dos pagamentos.",
+            "Arts. 117 e 141 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-m02",
-            "Exigir a ficha de preços com preço unitário e justificativa de quantidade aprovada no EDITAL.",
-            "Súmula 2/11 do TJU; Art. 3º do Regulamento do Decreto nº 7.848/12.",
+            "Exigir a planilha de preços com preço unitário e a memória de cálculo das quantidades.",
+            "Art. 18, §1º, IV e VI, e art. 23 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-m03",
-            "Averbar reservas para acordo de prestação de contas no prazo estipulado pelo contrato.",
-            "Requerimento de acordo de prestação de contas previsto no Art. 10 da Lei nº 14.133/2021.",
+            "Em município com até 20.000 habitantes, registrar se o processo usa os prazos de transição e até quando eles valem.",
+            "Art. 176 da Lei nº 14.133/2021.",
         ),
     ]
 
@@ -87,18 +91,18 @@ def _pontos_estadual() -> list[PontoCritico]:
     return [
         PontoCritico(
             "tc-e01",
-            "Verificar a conformidade com o Acórdão do TJU que determina a existência de preço menor na época da licitação.",
-            "Acórdão 2.289/2016 do TJU (Súmula 2/11); §2º do Art. 2º do Regulamento do Decreto nº 944/2017.",
+            "Verificar se a pesquisa de preços reflete os valores de mercado na época da contratação.",
+            "Art. 23 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-e02",
-            "Acompanhar a verificação da conformidade das cláusulas que não constaram do edital, sem alteração do objeto.",
-            "Súmula 2/11 do TJU; Arts. 2º e 3º do Regulamento do Decreto nº 944/2017.",
+            "Conferir se o contrato segue o edital e a proposta, sem cláusulas novas nem alteração do objeto.",
+            "Art. 89, §2º, e art. 126 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-e03",
-            "Exigir a condição de menor valor de mercado nas licitações de prazo de prova, se houver.",
-            "Súmula 2/11 do TJU; Norma técnica do TJU sobre prazo de prova.",
+            "Exigir amostra ou prova de conceito apenas com previsão no edital e justificativa.",
+            "Art. 17, §3º, e art. 41, II, da Lei nº 14.133/2021.",
         ),
     ]
 
@@ -107,13 +111,13 @@ def _pontos_federal() -> list[PontoCritico]:
     return [
         PontoCritico(
             "tc-u01",
-            "Exigir a autorização prévia dos mísicos de alteração contratual acordada pelo TCU.",
-            "Acórdão 191/68 e Acórdão 215/73 do TCU, nos termos do Art. 21 da Lei nº 14.133/2021.",
+            "Formalizar toda alteração contratual por termo aditivo, com justificativa prévia e dentro dos limites legais.",
+            "Arts. 124, 125 e 132 da Lei nº 14.133/2021.",
         ),
         PontoCritico(
             "tc-u02",
-            "Acompanhar o descumprimento da obrigação de prestação de contas e as irregularidades de pagamento.",
-            "Acórdãos 6.833/89 e 6.864/89 do TCU sobre cancelar por descumprimento de obrigações do contrato.",
+            "Apurar o descumprimento de obrigações contratuais e as irregularidades de pagamento, com o devido processo.",
+            "Arts. 137, 155 e 156 da Lei nº 14.133/2021.",
         ),
     ]
 

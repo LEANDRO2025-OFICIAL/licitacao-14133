@@ -37,7 +37,7 @@
       <div>
         <p class="rot ent">CLI open-source · Lei nº 14.133/2021</p>
         <h1 class="ent">Os documentos do processo licitatório, a partir de um JSON.</h1>
-        <p class="lead ent">Informe órgão, objeto, modalidade, valor e prazo uma única vez. O <code>licitacao-14133</code> monta a estrutura de nove documentos, do ETP à análise de recurso, e lista os pontos de atenção do Tribunal de Contas aplicável ao órgão.</p>
+        <p class="lead ent">Informe órgão, objeto, modalidade, valor e prazo uma única vez. O <code>licitacao-14133</code> monta a estrutura de nove documentos, do DFD à análise de recurso, e lista os pontos de atenção do Tribunal de Contas aplicável ao órgão.</p>
         <div class="acoes ent">
           <a class="btn btn-pri" href="#inicio">Começar em três comandos</a>
           <a class="btn btn-sec" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">Ver o código no GitHub</a>
@@ -93,7 +93,7 @@ analise-recurso-contraposicoes</pre>
       <h2 class="rev">Do planejamento à fase recursal, em Markdown.</h2>
       <p class="lead rev">Um comando por documento: <code>licitacao-14133 gerar &lt;documento&gt; --dados dados.json</code>. A saída vai para o terminal e pode ser redirecionada para um arquivo.</p>
       <ol class="docs">
-        <li class="rev"><h3>DFD</h3><code>dfd</code><p>Esboço com entidades, processo e fluxo de etapas, do pedido de autorização à prestação de contas. A demanda formalizada continua vindo da secretaria demandante.</p></li>
+        <li class="rev"><h3>Documento de Formalização da Demanda</h3><code>dfd</code><p>Roteiro em nove itens: setor requisitante, responsável, objeto, justificativa da necessidade, quantidade, data prevista, estimativa preliminar de valor, grau de prioridade e vínculo ao PCA.</p></li>
         <li class="rev"><h3>Estudo Técnico Preliminar</h3><code>etp</code><p>Roteiro em 13 itens, da descrição da necessidade ao posicionamento conclusivo, com a base legal indicada (art. 18 da Lei nº 14.133/2021).</p></li>
         <li class="rev"><h3>Termo de Referência</h3><code>tr</code><p>Alíneas de “a” a “j” do art. 6º, XXIII: objeto, fundamentação, solução, requisitos, execução, gestão, medição, seleção, valor e orçamento.</p></li>
         <li class="rev"><h3>Edital</h3><code>edital</code><p>Seções de objeto, modalidade, critérios de julgamento, prazo, consulta aos documentos, anexos e assinaturas.</p></li>
@@ -277,7 +277,7 @@ python -m pip install -e .</pre>
       <div>
         <p class="rot rev">In English</p>
         <h2 class="rev">Brazilian public procurement documents from a single JSON file.</h2>
-        <p class="rev"><code>licitacao-14133</code> is an open-source Python CLI. From a small JSON input it drafts the structure of nine procurement documents under Brazil’s Law 14.133/2021: demand outline (DFD), preliminary technical study (ETP), terms of reference (TR), tender notice, contract and price-registration drafts, opinion suggestion, challenge reply and appeal analysis.</p>
+        <p class="rev"><code>licitacao-14133</code> is an open-source Python CLI. From a small JSON input it drafts the structure of nine procurement documents under Brazil’s Law 14.133/2021: demand formalization document (DFD), preliminary technical study (ETP), terms of reference (TR), tender notice, contract and price-registration drafts, opinion suggestion, challenge reply and appeal analysis.</p>
         <p class="rev">It also detects which Court of Accounts tier (municipal, state or federal) oversees the contracting body and lists review points for it. Output is a Markdown working draft with <span class="lacuna">[PREENCHER]</span> (“fill in”) markers; it is not legal advice and must be reviewed by the responsible team.</p>
       </div>
       <div class="rev">
