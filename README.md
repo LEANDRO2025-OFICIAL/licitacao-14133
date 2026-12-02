@@ -3,6 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 
+
+**Product page / Página do produto:** [LS AGI Brasil · Gerador 14.133](https://leandro2025-oficial.github.io/leandrosantoslicitacoes/ls-agi/produtos/gerador-14133.html)
+
 > **EN** — Open-source CLI that generates the full document set of a Brazilian public procurement process (DFD, ETP, TR, Edital, contract minutes, registration minutes, opinion, impugnation reply, resource/counter-appeal analysis) under **Law 14.133/2021**, and runs a critical analysis of the applicable Court of Accounts (TCE) jurisprudence for the contracting body. Maintained by [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
 
 > **PT-BR** — CLI open-source que gera o conjunto completo de documentos do processo licitatório brasileiro (DFD, ETP, TR, Edital, minuta de contrato, minuta de ata, sugestão de parecer, resposta de impugnação, análise de recurso e contraposições) conforme a **Lei 14.133/2021**, e executa análise crítica da jurisprudência do Tribunal de Contas aplicável ao órgão contratante. Mantido por [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
@@ -87,6 +90,6 @@ MIT — see [LICENSE](./LICENSE).
 
 ## Maintainer / Mantenedor
 
-Leandro Santos — [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL) — leowizz70@gmail.com
+Leandro Santos — [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL) — lslicitacoes22@gmail.com
 
 Part of the **LS AGI BRASIL** GovTech initiative (open-sourcing Brazilian public-procurement tooling).
