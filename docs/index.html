@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>licitacao-14133 · Documentos do processo licitatório a partir de um JSON</title>
+<meta name="description" content="CLI open-source em Python que monta a estrutura de nove documentos do processo licitatório (DFD, ETP, TR, edital, minutas, parecer, impugnação e recurso) conforme a Lei nº 14.133/2021 e lista pontos de atenção do Tribunal de Contas aplicável ao órgão.">
+<meta property="og:title" content="licitacao-14133">
+<meta property="og:description" content="CLI open-source que monta os documentos do processo licitatório a partir de um JSON, conforme a Lei nº 14.133/2021.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1b2e'/%3E%3Cpath d='M9 11l5 5-5 5M16 22h7' fill='none' stroke='%235fd3a0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/vitrine.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="int">
+    <a class="marca" href="#conteudo" aria-label="licitacao-14133, início">licitacao<b>-14133</b></a>
+    <nav aria-label="Principal">
+      <a class="lk" href="#documentos">Documentos</a>
+      <a class="lk" href="#tribunais">Tribunal de Contas</a>
+      <a class="lk" href="#amostra">Amostra</a>
+      <a class="lk" href="#inicio">Início rápido</a>
+      <a class="lk" href="#english" lang="en" hreflang="en">English</a>
+      <a class="btn btn-pri" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero">
+    <div class="int">
+      <div>
+        <p class="rot ent">CLI open-source · Lei nº 14.133/2021</p>
+        <h1 class="ent">Os documentos do processo licitatório, a partir de um JSON.</h1>
+        <p class="lead ent">Informe órgão, objeto, modalidade, valor e prazo uma única vez. O <code>licitacao-14133</code> monta a estrutura de nove documentos, do DFD à análise de recurso, e lista os pontos de atenção do Tribunal de Contas aplicável ao órgão.</p>
+        <div class="acoes ent">
+          <a class="btn btn-pri" href="#inicio">Começar em três comandos</a>
+          <a class="btn btn-sec" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">Ver o código no GitHub</a>
+        </div>
+        <ul class="fatos ent">
+          <li>Python 3.10+</li>
+          <li>Sem dependências de execução</li>
+          <li>Roda na sua máquina, sem rede</li>
+          <li>Licença MIT</li>
+        </ul>
+      </div>
+      <div class="term">
+        <div class="barra"><i></i><i></i><i></i><span>terminal</span></div>
+        <pre tabindex="0" role="region" aria-label="Saída do comando licitacao-14133 docs"><span class="ps">$ </span><span class="cm">licitacao-14133 docs</span>
+dfd
+etp
+tr
+edital
+minuta-contrato
+minuta-ata
+sugestao-parecer
+resposta-impugnacao
+analise-recurso-contraposicoes</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="porque">
+    <div class="int">
+      <p class="rot rev">Por que importa</p>
+      <h2 class="rev">O mesmo processo é escrito várias vezes, e cada cópia é uma chance de divergência.</h2>
+      <p class="lead rev">Toda contratação pública no Brasil passa por um conjunto extenso e padronizado de documentos, sujeito ao controle externo dos Tribunais de Contas. Boa parte desse trabalho ainda é feita à mão, documento por documento.</p>
+      <div class="tres">
+        <div class="rev">
+          <h3>Uma fonte de dados</h3>
+          <p>Órgão, número do processo, objeto, modalidade, valor e prazo entram em um único arquivo e saem iguais no cabeçalho de todos os documentos.</p>
+        </div>
+        <div class="rev">
+          <h3>Estrutura antes do texto</h3>
+          <p>Cada documento nasce com as seções esperadas. O que depende de decisão da equipe fica marcado com <span class="lacuna">[PREENCHER]</span>, à vista de quem revisa.</p>
+        </div>
+        <div class="rev">
+          <h3>Controle externo no radar</h3>
+          <p>A ferramenta identifica a esfera do órgão e lista pontos de atenção associados ao Tribunal de Contas correspondente, para conferência antes da publicação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="documentos">
+    <div class="int">
+      <p class="rot rev">Os nove documentos</p>
+      <h2 class="rev">Do planejamento à fase recursal, em Markdown.</h2>
+      <p class="lead rev">Um comando por documento: <code>licitacao-14133 gerar &lt;documento&gt; --dados dados.json</code>. A saída vai para o terminal e pode ser redirecionada para um arquivo.</p>
+      <ol class="docs">
+        <li class="rev"><h3>Documento de Formalização da Demanda</h3><code>dfd</code><p>Roteiro em nove itens: setor requisitante, responsável, objeto, justificativa da necessidade, quantidade, data prevista, estimativa preliminar de valor, grau de prioridade e vínculo ao PCA.</p></li>
+        <li class="rev"><h3>Estudo Técnico Preliminar</h3><code>etp</code><p>Roteiro em 13 itens, da descrição da necessidade ao posicionamento conclusivo, com a base legal indicada (art. 18 da Lei nº 14.133/2021).</p></li>
+        <li class="rev"><h3>Termo de Referência</h3><code>tr</code><p>Alíneas de “a” a “j” do art. 6º, XXIII: objeto, fundamentação, solução, requisitos, execução, gestão, medição, seleção, valor e orçamento.</p></li>
+        <li class="rev"><h3>Edital</h3><code>edital</code><p>Seções de objeto, modalidade, critérios de julgamento, prazo, consulta aos documentos, anexos e assinaturas.</p></li>
+        <li class="rev"><h3>Minuta de Contrato</h3><code>minuta-contrato</code><p>Oito cláusulas de partida: partes, objeto, prazo, valor e pagamento, fiscalização, LGPD, rescisão e signatários.</p></li>
+        <li class="rev"><h3>Minuta de Ata de Registro</h3><code>minuta-ata</code><p>Identificação da ata, partes, objeto, valor, prazo de execução, condições relevantes e declarações dos signatários.</p></li>
+        <li class="rev"><h3>Sugestão de Parecer</h3><code>sugestao-parecer</code><p>Quadro com objeto, valor e prazo, seguido de fundamentação técnica, recomendação e observações a preencher.</p></li>
+        <li class="rev"><h3>Resposta de Impugnação</h3><code>resposta-impugnacao</code><p>Identificação do pedido, resposta proposta, fundamentação legal e pedidos, prontos para receber o mérito.</p></li>
+        <li class="rev"><h3>Análise de Recurso e Contraposições</h3><code>analise-recurso-contraposicoes</code><p>Resumo, pontos com decisão, contraposição e decisão final, com os pontos de atenção do Tribunal de Contas anexados ao fim.</p></li>
+      </ol>
+      <p class="nota rev">O resultado é um esqueleto de trabalho. A ferramenta preenche o que veio no JSON e marca o restante com <span class="lacuna">[PREENCHER]</span>; redação final, mérito e conferência jurídica continuam com a equipe responsável.</p>
+    </div>
+  </section>
+
+  <section class="bloco escuro" id="tribunais">
+    <div class="int">
+      <p class="rot rev">Análise do Tribunal de Contas</p>
+      <h2 class="rev">A esfera do órgão define quem fiscaliza. A ferramenta parte daí.</h2>
+      <p class="lead rev">O comando <code>tc-analise</code> lê o nome do órgão, classifica a esfera e devolve uma lista de pontos de atenção: seis comuns a qualquer processo e um bloco específico do nível identificado.</p>
+      <div class="niveis">
+        <div class="rev">
+          <p class="sig">TCM</p>
+          <h3>Esfera municipal</h3>
+          <p>Reconhecida por termos como “município”, “municipal” ou “prefeitura” no nome do órgão. É também o padrão quando não há pista.</p>
+        </div>
+        <div class="rev">
+          <p class="sig">TCE</p>
+          <h3>Esfera estadual</h3>
+          <p>Reconhecida por “estado” ou “governo do estado”. Pode ser indicada à mão com <code>--entidade estadual</code>.</p>
+        </div>
+        <div class="rev">
+          <p class="sig">TCU</p>
+          <h3>Esfera federal</h3>
+          <p>Reconhecida por “federal”, “nacional” ou “república”. Pode ser indicada à mão com <code>--entidade federal</code>.</p>
+        </div>
+      </div>
+      <div class="term rev">
+        <div class="barra"><i></i><i></i><i></i><span>terminal</span></div>
+        <pre tabindex="0" role="region" aria-label="Início da saída do comando tc-analise"><span class="ps">$ </span><span class="cm">licitacao-14133 tc-analise --dados dados.json</span>
+<span class="tit"># Análise Crítica do TC aplicável</span>
+
+**Órgão:** Prefeitura Municipal de Exemplo
+**Tribunal de Contas:** Tribunal de Contas Municipal
+
+<span class="tit">## Pontos que seriam apontados:</span>
+
+<span class="co">[…] 9 pontos listados: 6 comuns e 3 da esfera municipal</span></pre>
+      </div>
+      <p class="legenda rev">Início da saída real da versão 0.1.0 para o órgão fictício do exemplo. A lista de pontos foi omitida nesta página.</p>
+      <p class="aviso rev">O catálogo de pontos está em versão inicial e serve como roteiro de conferência. Ele não substitui a consulta às decisões e súmulas do tribunal competente: confira cada referência na fonte oficial antes de usá-la em um processo.</p>
+    </div>
+  </section>
+
+  <section class="bloco" id="amostra">
+    <div class="int">
+      <p class="rot rev">Amostra real</p>
+      <h2 class="rev">O que entra e o que sai.</h2>
+      <p class="lead rev">Abaixo, a entrada usada e um trecho da saída gerada pela versão 0.1.0, sem edição. O órgão do exemplo é fictício.</p>
+      <div class="duas" id="amostra-grade">
+        <div class="entrada rev">
+          <h3>Entrada: <code>dados.json</code></h3>
+          <div class="term">
+            <div class="barra"><i></i><i></i><i></i><span>dados.json</span><button type="button" class="copiar" data-alvo="json-exemplo" aria-label="Copiar o conteúdo de dados.json">Copiar</button></div>
+            <pre tabindex="0" role="region" aria-label="Conteúdo de dados.json" id="json-exemplo">{
+    "orgao": "Prefeitura Municipal de Exemplo",
+    "objeto": "Suprimentos e materiais de limpeza",
+    "modalidade": "Pregão",
+    "valor": "R$ 1.000.000,00",
+    "prazo": "90 dias",
+    "numero_processo": "000/2026",
+    "data_edital": "10/12/2026"
+}</pre>
+          </div>
+          <dl class="campos">
+            <div><dt>orgao</dt><dd>Nome do órgão contratante. Também define a esfera do Tribunal de Contas.</dd></div>
+            <div><dt>objeto</dt><dd>O que será contratado.</dd></div>
+            <div><dt>modalidade</dt><dd>Modalidade da licitação.</dd></div>
+            <div><dt>valor, prazo</dt><dd>Valor estimado e prazo, como texto.</dd></div>
+            <div><dt>numero_processo</dt><dd>Identificação do processo administrativo.</dd></div>
+          </dl>
+        </div>
+        <div class="entrada rev">
+          <h3>Saída: <code>gerar etp</code></h3>
+          <div class="term">
+            <div class="barra"><i></i><i></i><i></i><span>licitacao-14133 gerar etp --dados dados.json</span></div>
+            <pre tabindex="0" role="region" aria-label="Trecho da saída do comando gerar etp"><span class="tit"># Estudo Técnico Preliminar (ETP)</span>
+
+**Órgão:** Prefeitura Municipal de Exemplo
+**Processo:** 000/2026
+**Objeto:** Suprimentos e materiais de limpeza
+**Modalidade:** Pregão
+
+Base legal: Art. 6º, XX, e Art. 18, caput e §§1º e 2º, da Lei nº 14.133/2021.
+
+1. Descrição da necessidade da contratação, considerado o problema a ser
+   resolvido sob a perspectiva do interesse público.
+   - Necessidade: Suprimentos e materiais de limpeza
+
+2. Demonstração da previsão da contratação no Plano de Contratações Anual,
+   indicando o alinhamento com o planejamento da Administração.
+   - <span class="lac">[PREENCHER: PCA vigente]</span>
+
+3. Requisitos da contratação.
+   - <span class="lac">[PREENCHER]</span>
+
+4. Estimativas das quantidades, acompanhadas das memórias de cálculo e dos
+   documentos que lhes dão suporte (interdependências).
+   - <span class="lac">[PREENCHER]</span>
+
+5. Levantamento de mercado (análise das alternativas possíveis) e
+   justificativa técnica e econômica da escolha do tipo de solução.
+   - Alternativas analisadas: 3 ou mais
+
+6. Estimativa do valor da contratação, com preços unitários referenciais,
+   memórias de cálculo e documentos de suporte.
+   - Valor estimado: R$ 1.000.000,00
+
+<span class="co">[…] itens 7 a 13 omitidos nesta página</span></pre>
+          </div>
+          <p class="legenda">Trecho da saída real do comando <code>gerar etp</code>. Campos ausentes na entrada aparecem como <span class="lacuna">[PREENCHER]</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="inicio">
+    <div class="int">
+      <p class="rot rev">Início rápido</p>
+      <h2 class="rev">Três comandos até o primeiro documento.</h2>
+      <p class="lead rev">Requer Python 3.10 ou superior e Git. Não há serviço externo, conta ou chave de API.</p>
+      <ol class="passos">
+        <li class="rev"><div>
+          <h3>Instale a partir do repositório</h3>
+          <div class="term">
+            <div class="barra"><i></i><i></i><i></i><span>instalação</span><button type="button" class="copiar" data-alvo="cmd-instalar" aria-label="Copiar comandos de instalação">Copiar</button></div>
+            <pre tabindex="0" role="region" aria-label="Comandos de instalação" id="cmd-instalar">git clone https://github.com/LEANDRO2025-OFICIAL/licitacao-14133.git
+cd licitacao-14133
+python -m pip install -e .</pre>
+          </div>
+        </div></li>
+        <li class="rev"><div>
+          <h3>Gere um documento</h3>
+          <p>Salve o <code>dados.json</code> da amostra acima e escolha um dos nove documentos.</p>
+          <div class="term">
+            <div class="barra"><i></i><i></i><i></i><span>geração</span><button type="button" class="copiar" data-alvo="cmd-gerar" aria-label="Copiar comando de geração">Copiar</button></div>
+            <pre tabindex="0" role="region" aria-label="Comando de geração" id="cmd-gerar">licitacao-14133 gerar etp --dados dados.json &gt; etp.md</pre>
+          </div>
+        </div></li>
+        <li class="rev"><div>
+          <h3>Consulte os pontos do Tribunal de Contas</h3>
+          <div class="term">
+            <div class="barra"><i></i><i></i><i></i><span>análise</span><button type="button" class="copiar" data-alvo="cmd-tc" aria-label="Copiar comando de análise">Copiar</button></div>
+            <pre tabindex="0" role="region" aria-label="Comando de análise" id="cmd-tc">licitacao-14133 tc-analise --orgao "Prefeitura Municipal de Exemplo"</pre>
+          </div>
+          <p class="legenda">O mesmo programa também responde pelo nome <code>radar</code>. Para ver a lista de documentos: <code>licitacao-14133 docs</code>.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloco borda" id="aberto">
+    <div class="int duas">
+      <div>
+        <p class="rot rev">Código aberto</p>
+        <h2 class="rev">Licença MIT. Leia, use, adapte.</h2>
+        <p class="lead rev">Os geradores são funções Python curtas, uma por documento. Dá para auditar o que a ferramenta escreve antes de confiar nela, e ajustar os modelos à prática do seu órgão.</p>
+        <div class="acoes rev">
+          <a class="btn btn-sec" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133/blob/main/LICENSE" rel="noopener">Ler a licença</a>
+        </div>
+      </div>
+      <ul class="lista">
+        <li class="rev"><strong>Python puro.</strong> Apenas a biblioteca padrão em tempo de execução; nada é enviado para fora da sua máquina.</li>
+        <li class="rev"><strong>Testes incluídos.</strong> O repositório traz uma suíte <code>pytest</code>: <code>python -m pytest tests -q</code>.</li>
+        <li class="rev"><strong>Contribuições.</strong> Abra uma issue descrevendo a mudança antes do pull request. Correções de fundamento legal são especialmente bem-vindas.</li>
+        <li class="rev"><strong>Onde mexer.</strong> Documentos em <code>radar/documentos.py</code>; pontos do Tribunal de Contas em <code>radar/tc_analise.py</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloco borda en" id="english" lang="en">
+    <div class="int duas">
+      <div>
+        <p class="rot rev">In English</p>
+        <h2 class="rev">Brazilian public procurement documents from a single JSON file.</h2>
+        <p class="rev"><code>licitacao-14133</code> is an open-source Python CLI. From a small JSON input it drafts the structure of nine procurement documents under Brazil’s Law 14.133/2021: demand formalization document (DFD), preliminary technical study (ETP), terms of reference (TR), tender notice, contract and price-registration drafts, opinion suggestion, challenge reply and appeal analysis.</p>
+        <p class="rev">It also detects which Court of Accounts tier (municipal, state or federal) oversees the contracting body and lists review points for it. Output is a Markdown working draft with <span class="lacuna">[PREENCHER]</span> (“fill in”) markers; it is not legal advice and must be reviewed by the responsible team.</p>
+      </div>
+      <div class="rev">
+        <div class="term">
+          <div class="barra"><i></i><i></i><i></i><span>quick start</span><button type="button" class="copiar" lang="en" data-alvo="cmd-en" aria-label="Copy quick start commands">Copy</button></div>
+          <pre tabindex="0" role="region" aria-label="Quick start commands" id="cmd-en">git clone https://github.com/LEANDRO2025-OFICIAL/licitacao-14133.git
+cd licitacao-14133
+python -m pip install -e .
+licitacao-14133 gerar etp --dados dados.json</pre>
+        </div>
+        <p class="legenda">Python 3.10+, no runtime dependencies, MIT licensed. Source and issues on <a href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">GitHub</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco borda final" id="contato">
+    <div class="int caixa">
+      <div>
+        <p class="rot rev">Contato</p>
+        <h2 class="rev">Dúvidas, sugestões ou um modelo do seu órgão para incluir?</h2>
+        <p class="lead rev">Escreva para a LS AGI Brasil ou abra uma issue no repositório.</p>
+      </div>
+      <div class="acoes rev">
+        <a class="btn btn-pri" href="mailto:lslicitacoes22@gmail.com?subject=licitacao-14133">Enviar e-mail</a>
+        <a class="btn btn-sec" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">Código no GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="int">
+    <span>licitacao-14133, da LS AGI Brasil. Licença MIT.</span>
+    <span>Contato: <a href="mailto:lslicitacoes22@gmail.com?subject=licitacao-14133">lslicitacoes22@gmail.com</a></span>
+    <p class="ressalva">Os documentos gerados são rascunhos de apoio e não constituem parecer ou orientação jurídica. A adequação de cada peça à legislação e ao caso concreto é responsabilidade de quem a assina.</p>
+  </div>
+</footer>
+
+<div id="vivo" class="pular" role="status" aria-live="polite"></div>
+<script src="site/vitrine.js" defer></script>
+</body>
+</html>

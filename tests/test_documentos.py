@@ -25,9 +25,22 @@ DADOS = {
 }
 
 
-def test_gerar_dfd_tem_diagrama():
+def test_gerar_dfd_e_documento_de_formalizacao_da_demanda():
     txt = gerar_dfd(DADOS)
-    assert "Diagrama de Fluxo de Dados" in txt
+    assert txt.startswith("# Documento de Formalização da Demanda (DFD)")
+    assert "Diagrama de Fluxo de Dados" not in txt
+    for secao in (
+        "Setor requisitante",
+        "Responsável pela demanda",
+        "Justificativa da necessidade",
+        "Quantidade",
+        "Previsão de data",
+        "Estimativa preliminar do valor",
+        "Grau de prioridade",
+        "Plano de Contratações Anual",
+    ):
+        assert secao in txt
+    assert "[PREENCHER]" in txt
 
 
 def test_gerar_etp_tem_estudo():

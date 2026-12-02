@@ -10,6 +10,24 @@ from radar.entidade import classificar_entidade
 from radar.tc_analise import analise_critica
 
 
+MAX_BYTES = 1_000_000
+
+
+def carregar_dados(dados_path: str) -> dict:
+    """Lê o JSON de dados com limite de tamanho e valida que é um objeto."""
+    try:
+        with open(dados_path, "rb") as f:
+            bruto = f.read(MAX_BYTES + 1)
+        if len(bruto) > MAX_BYTES:
+            raise SystemExit(f"Arquivo de dados excede {MAX_BYTES} bytes")
+        dados = json.loads(bruto.decode("utf-8"))
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"Dados inválidos: {e}") from None
+    if not isinstance(dados, dict):
+        raise SystemExit("Dados inválidos: o JSON deve ser um objeto")
+    return dados
+
+
 def cmd_docs() -> str:
     """Lista os documentos geráveis pelo radar."""
     return "\n".join(documentos.DOCUMENTOS)
@@ -17,8 +35,7 @@ def cmd_docs() -> str:
 
 def cmd_gerar(documento: str, dados_path: str) -> str:
     """Gera o documento pedido a partir do JSON de dados do processo."""
-    with open(dados_path, encoding="utf-8") as f:
-        dados = json.load(f)
+    dados = carregar_dados(dados_path)
     nome = documento.replace("-", "_")
     gen = getattr(documentos, f"gerar_{nome}", None)
     if gen is None:
@@ -35,8 +52,7 @@ def cmd_tc_analise(
     """Análise crítica do Tribunal de Contas aplicável ao órgão."""
     dados: dict = {}
     if dados_path:
-        with open(dados_path, encoding="utf-8") as f:
-            dados = json.load(f)
+        dados = carregar_dados(dados_path)
     orgao_ref = orgao or dados.get("orgao", "[PREENCHER]")
     t = classificar_entidade(orgao_ref, entidade)
     a = analise_critica(t, dados)
