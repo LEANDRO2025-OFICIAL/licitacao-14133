@@ -3,6 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 
+
+**Product page / Página do produto:** [LS AGI Brasil · Gerador 14.133](https://leandro2025-oficial.github.io/leandrosantoslicitacoes/ls-agi/produtos/gerador-14133.html)
+
 > **EN** — Open-source CLI that generates the full document set of a Brazilian public procurement process (DFD, ETP, TR, Edital, contract minutes, registration minutes, opinion, impugnation reply, resource/counter-appeal analysis) under **Law 14.133/2021**, and runs a critical analysis of the applicable Court of Accounts (TCE) jurisprudence for the contracting body. Maintained by [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
 
 > **PT-BR** — CLI open-source que gera o conjunto completo de documentos do processo licitatório brasileiro (DFD, ETP, TR, Edital, minuta de contrato, minuta de ata, sugestão de parecer, resposta de impugnação, análise de recurso e contraposições) conforme a **Lei 14.133/2021**, e executa análise crítica da jurisprudência do Tribunal de Contas aplicável ao órgão contratante. Mantido por [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
@@ -66,6 +69,17 @@ python -m pytest tests -q
 
 Generators live in `radar/documentos.py`; `radar/tc_analise.py` produces the critical Court of Accounts analysis. The companion Claude skills (`licitacao-14133`, `auditoria-licitacao-14133`, `revisao-estilistica-formal`) extend these generators with full LLM-assisted drafting.
 
+## Claude skills / Skills do Claude
+
+**EN** — The [`skills/`](./skills) folder ships two Claude skills (Claude Code, Claude Desktop or claude.ai) built on the same legal base:
+
+- [`licitacao-14133`](./skills/licitacao-14133): drafts ETP, Risk Map, TR, Edital, contract and price-registration minutes, legal opinion, impugnation reply, appeal analysis and diligence letters from a DFD and a price survey.
+- [`auditoria-licitacao-14133`](./skills/auditoria-licitacao-14133): audits bidding documents and lists every flaw (contradictions, wrong cross-references, revoked citations, copied templates), plus a Court of Accounts (TCM/TCE/TCU) critical analysis.
+
+**PT-BR** — A pasta [`skills/`](./skills) traz duas skills do Claude: uma gera os documentos do processo (ETP, Mapa de Riscos, TR, Edital, minutas, parecer, impugnação, recurso, ofício de diligência) e a outra audita editais e documentos conforme a Lei 14.133/2021. Para instalar no Claude Code, copie a pasta da skill para `~/.claude/skills/`. No Claude Desktop ou claude.ai, compacte a pasta em .zip e envie em Customize, Skills.
+
+> Generated documents are drafts. Legal review by the contracting body is always required. / Os documentos gerados são minutas e exigem revisão jurídica do órgão.
+
 ## Contributing / Contribuindo
 
 Pull requests are welcome. Please open an issue first to discuss what you would like to change. This project follows a TDD-first workflow.
@@ -76,6 +90,6 @@ MIT — see [LICENSE](./LICENSE).
 
 ## Maintainer / Mantenedor
 
-Leandro Santos — [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL) — leowizz70@gmail.com
+Leandro Santos — [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL) — lslicitacoes22@gmail.com
 
 Part of the **LS AGI BRASIL** GovTech initiative (open-sourcing Brazilian public-procurement tooling).
