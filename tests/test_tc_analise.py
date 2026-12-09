@@ -6,7 +6,7 @@ from radar.entidade import TipoEntidade
 from radar.tc_analise import AnaliseTC, analise_critica
 
 DADOS = {
-    "orgao": "Município de Antônio João/MS",
+    "orgao": "Município Exemplo/MS",
     "obra": "Centro de Saúde",
     "valor": "R$ 500.000,00",
 }

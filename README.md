@@ -44,7 +44,7 @@ Example `dados.json`:
 
 ```json
 {
-  "orgao": "Município de Antônio João/MS",
+  "orgao": "Município Exemplo/MS",
   "objeto": "Suprimentos",
   "modalidade": "Pregão",
   "valor": "R$ 1.000.000,00",
@@ -56,7 +56,7 @@ Example `dados.json`:
 Critical Court of Accounts analysis:
 
 ```sh
-licitacao-14133 tc-analise --orgao "Município de Antônio João/MS"
+licitacao-14133 tc-analise --orgao "Município Exemplo/MS"
 ```
 
 Tests:
