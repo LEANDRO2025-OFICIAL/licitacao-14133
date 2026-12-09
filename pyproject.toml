@@ -1,7 +1,7 @@
 [project]
 name = "licitacao-14133"
 version = "0.1.0"
-description = "CLI Python open-source que gera documentos do processo licitatorio conforme a Lei 14.133/2021 (Brasil) e analisa a jurisprudencia do Tribunal de Contas aplicavel ao orgao."
+description = "CLI Python de codigo aberto que monta a estrutura dos documentos do processo licitatorio conforme a Lei 14.133/2021 (Brasil) e lista pontos de conferencia por esfera do orgao."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

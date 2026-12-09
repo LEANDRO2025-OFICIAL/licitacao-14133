@@ -1,30 +1,34 @@
-# licitacao-14133 — Open-source Brazilian public procurement document generator
+# licitacao-14133
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 
+CLI em Python, de código aberto, que monta a estrutura de nove documentos do processo licitatório brasileiro a partir de um arquivo JSON, conforme a Lei nº 14.133/2021, e lista pontos de conferência de acordo com a esfera do órgão (municipal, estadual ou federal).
 
-**Product page / Página do produto:** [LS AGI Brasil · Gerador 14.133](https://leandro2025-oficial.github.io/leandrosantoslicitacoes/ls-agi/produtos/gerador-14133.html)
+- Site do projeto, com demonstração: https://leandro2025-oficial.github.io/licitacao-14133/
+- Página do produto no site da LS AGI Brasil: https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/licitacao-14133.html
+- Contato: lslicitacoes22@gmail.com
 
-> **EN** — Open-source CLI that generates the full document set of a Brazilian public procurement process (DFD, ETP, TR, Edital, contract minutes, registration minutes, opinion, impugnation reply, resource/counter-appeal analysis) under **Law 14.133/2021**, and runs a critical analysis of the applicable Court of Accounts (TCE) jurisprudence for the contracting body. Maintained by [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
+> **EN** — Open-source Python CLI that drafts the skeleton of nine Brazilian public procurement documents (Law 14.133/2021) from a small JSON file and prints a fixed checklist of review points for the contracting body's tier (municipal, state or federal). Output is a Markdown working draft with `[PREENCHER]` ("fill in") markers. It does not write the merits, does not search case law and is not legal advice.
 
-> **PT-BR** — CLI open-source que gera o conjunto completo de documentos do processo licitatório brasileiro (DFD, ETP, TR, Edital, minuta de contrato, minuta de ata, sugestão de parecer, resposta de impugnação, análise de recurso e contraposições) conforme a **Lei 14.133/2021**, e executa análise crítica da jurisprudência do Tribunal de Contas aplicável ao órgão contratante. Mantido por [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL).
+## O que faz
 
-## Why this matters / Por que importa
+- Gera nove documentos em Markdown: DFD, ETP, TR, edital, minuta de contrato, minuta de ata de registro de preços, sugestão de parecer, resposta de impugnação e análise de recurso e contraposições.
+- Repete órgão, processo, objeto, modalidade, valor e prazo em todos os documentos, a partir de um único arquivo.
+- Estrutura o ETP pelos 13 incisos do art. 18, §1º, e o TR pelas alíneas "a" a "j" do art. 6º, XXIII, da Lei nº 14.133/2021.
+- Classifica a esfera do órgão pelo nome e lista pontos de conferência com o dispositivo legal de cada um: seis comuns e um bloco por esfera (14 no catálogo).
+- Python 3.10 ou superior, só biblioteca padrão em tempo de execução, sem acesso à rede.
+- 32 testes em pytest, executados na integração contínua.
 
-Brazilian public procurement (licitações) is governed by Law 14.133/2021 and supervised by three tiers of Courts of Accounts (TCM, TCE, TCU). Every contracting body — from small municipalities to federal agencies — must produce a large, highly standardized set of documents (DFD, ETP, TR, Edital, contract minutes, …) and survive external audit. Most of this work is still done by hand, inconsistently, which is a major source of irregularities flagged by the Courts of Accounts.
+## O que não faz
 
-This tool automates the generation of those documents from a small JSON input and produces a critical review aligned with the jurisprudence of the **applicable** Court of Accounts for the contracting body, reducing errors, audit findings and rework for public managers, procurement agents and bidding companies.
+- Não redige o mérito. O que depende de decisão da equipe sai marcado com `[PREENCHER]`.
+- Não pesquisa jurisprudência nem consulta decisões de tribunal. Os pontos de conferência são um catálogo fixo em `radar/tc_analise.py`.
+- Não distingue por estado. A saída rotula a esfera municipal como "Tribunal de Contas Municipal"; na maior parte dos estados, quem fiscaliza os municípios é o Tribunal de Contas do Estado.
+- Não valida valor, prazo ou modalidade: entram como texto e saem como vieram. O campo `data_edital` é aceito, mas ainda não é usado pelos geradores.
+- Não substitui a análise jurídica do órgão. Toda saída é rascunho.
 
-## Features / Funcionalidades
-
-- Generates 9 document types: DFD, ETP, TR, Edital, Minuta de Contrato, Minuta de Ata de Registro, Sugestão de Parecer, Resposta de Impugnação, Análise e Decisão de Recurso e Contraposições.
-- Detects the applicable Court of Accounts (TCM / TCE / TCU) for the contracting body.
-- Produces a critical TC-style analysis pointing out typical irregularities.
-- Pure Python 3.10+, no external runtime dependencies.
-- Fully tested (pytest).
-
-## Quick start / Início rápido
+## Início rápido
 
 ```sh
 git clone https://github.com/LEANDRO2025-OFICIAL/licitacao-14133.git
@@ -32,64 +36,115 @@ cd licitacao-14133
 python -m pip install -e .
 ```
 
-Generate a document:
+Listar os documentos, gerar um deles e listar os pontos de conferência:
 
 ```sh
-licitacao-14133 gerar etp --dados dados.json
-# or
-radar gerar etp --dados dados.json
+licitacao-14133 docs
+licitacao-14133 gerar etp --dados dados-exemplo.json > etp.md
+licitacao-14133 tc-analise --dados dados-exemplo.json
 ```
 
-Example `dados.json`:
+O mesmo programa também responde pelo nome `radar`. Sem instalar, use `python -m radar.cli` no lugar de `licitacao-14133`.
+
+## Demonstração
+
+Entrada, [`dados-exemplo.json`](./dados-exemplo.json). Órgão, processo e valores são fictícios.
 
 ```json
 {
-  "orgao": "Município Exemplo/MS",
-  "objeto": "Suprimentos",
-  "modalidade": "Pregão",
-  "valor": "R$ 1.000.000,00",
-  "prazo": "90 dias",
-  "numero_processo": "000/2026"
+    "orgao": "Município Exemplo/MS",
+    "objeto": "Suprimentos e materiais de limpeza",
+    "modalidade": "Pregão",
+    "valor": "R$ 1.000.000,00",
+    "prazo": "90 dias",
+    "numero_processo": "000/2026",
+    "data_edital": "10/12/2026"
 }
 ```
 
-Critical Court of Accounts analysis:
+Início da saída real de `licitacao-14133 gerar etp --dados dados-exemplo.json` (versão 0.1.0):
 
-```sh
-licitacao-14133 tc-analise --orgao "Município Exemplo/MS"
+```text
+# Estudo Técnico Preliminar (ETP)
+
+**Órgão:** Município Exemplo/MS
+**Processo:** 000/2026
+**Objeto:** Suprimentos e materiais de limpeza
+**Modalidade:** Pregão
+
+Base legal: Art. 6º, XX, e Art. 18, caput e §§1º e 2º, da Lei nº 14.133/2021.
+
+1. Descrição da necessidade da contratação, considerado o problema a ser
+   resolvido sob a perspectiva do interesse público.
+   - Necessidade: Suprimentos e materiais de limpeza
+
+2. Demonstração da previsão da contratação no Plano de Contratações Anual,
+   indicando o alinhamento com o planejamento da Administração.
+   - [PREENCHER: PCA vigente]
+
+3. Requisitos da contratação.
+   - [PREENCHER]
 ```
 
-Tests:
+Início da saída real de `licitacao-14133 tc-analise --dados dados-exemplo.json`:
+
+```text
+# Análise Crítica do TC aplicável
+
+**Órgão:** Município Exemplo/MS
+**Tribunal de Contas:** Tribunal de Contas Municipal
+
+## Pontos que seriam apontados:
+
+- tc-01: Definir o prazo de pagamento coerente e uniforme entre EDITAL, TR, Minuta e Contrato. (Art. 92, V e VI, e art. 141 da Lei nº 14.133/2021.)
+- tc-02: Exigir justificativa técnica e econômica para o parcelamento ou não do objeto e conferir o tratamento diferenciado a ME/EPP. (Art. 18, §1º, VIII, art. 40, V, 'b', e art. 47, II, da Lei nº 14.133/2021; Súmula TCU nº 247; arts. 47 a 49 da LC nº 123/2006.)
+- tc-03: Designar fiscal do contrato e conferir as cláusulas de gestão e fiscalização da execução. (Art. 117 da Lei nº 14.133/2021.)
+```
+
+A saída completa tem nove pontos para a esfera municipal. Confira cada dispositivo na fonte oficial antes de usá-lo em um processo.
+
+## Estrutura
+
+| Caminho | Função |
+|---|---|
+| `radar/cli.py` | Linha de comando (`docs`, `gerar`, `tc-analise`) e leitura do JSON com limite de tamanho |
+| `radar/documentos.py` | Um gerador por documento |
+| `radar/entidade.py` | Classificação da esfera do órgão |
+| `radar/tc_analise.py` | Catálogo de pontos de conferência |
+| `tests/` | Testes em pytest |
+| `skills/` | Dois roteiros para o Claude, independentes da CLI |
+| `docs/` | Site do projeto (GitHub Pages) |
+
+## Skills do Claude
+
+A pasta [`skills/`](./skills) traz dois roteiros em texto para quem usa o Claude (Claude Code, Claude Desktop ou claude.ai). Eles não são executados pela CLI.
+
+- [`licitacao-14133`](./skills/licitacao-14133): orienta a redação de ETP, mapa de riscos, TR, edital, minutas, parecer, resposta de impugnação, análise de recurso e ofício de diligência a partir de um DFD e de uma pesquisa de preços.
+- [`auditoria-licitacao-14133`](./skills/auditoria-licitacao-14133): orienta a auditoria de editais e documentos conforme a Lei nº 14.133/2021.
+
+Para instalar no Claude Code, copie a pasta da skill para `~/.claude/skills/`. No Claude Desktop ou claude.ai, compacte a pasta em .zip e envie em Customize, Skills. Os roteiros citam uma terceira skill de revisão de texto (`revisao-estilistica-formal`) que não faz parte deste repositório.
+
+## Testes
 
 ```sh
+python -m pip install pytest
 python -m pytest tests -q
 ```
 
-## Document generation / Geração de documentos
+## Contribuição
 
-Generators live in `radar/documentos.py`; `radar/tc_analise.py` produces the critical Court of Accounts analysis. The companion Claude skills (`licitacao-14133`, `auditoria-licitacao-14133`, `revisao-estilistica-formal`) extend these generators with full LLM-assisted drafting.
+Abra uma issue descrevendo a mudança antes do pull request. Correções de fundamento legal são bem-vindas, sempre com a fonte oficial.
 
-## Claude skills / Skills do Claude
+## Licença
 
-**EN** — The [`skills/`](./skills) folder ships two Claude skills (Claude Code, Claude Desktop or claude.ai) built on the same legal base:
+MIT. Veja [LICENSE](./LICENSE).
 
-- [`licitacao-14133`](./skills/licitacao-14133): drafts ETP, Risk Map, TR, Edital, contract and price-registration minutes, legal opinion, impugnation reply, appeal analysis and diligence letters from a DFD and a price survey.
-- [`auditoria-licitacao-14133`](./skills/auditoria-licitacao-14133): audits bidding documents and lists every flaw (contradictions, wrong cross-references, revoked citations, copied templates), plus a Court of Accounts (TCM/TCE/TCU) critical analysis.
+## Mantenedor e outros produtos
 
-**PT-BR** — A pasta [`skills/`](./skills) traz duas skills do Claude: uma gera os documentos do processo (ETP, Mapa de Riscos, TR, Edital, minutas, parecer, impugnação, recurso, ofício de diligência) e a outra audita editais e documentos conforme a Lei 14.133/2021. Para instalar no Claude Code, copie a pasta da skill para `~/.claude/skills/`. No Claude Desktop ou claude.ai, compacte a pasta em .zip e envie em Customize, Skills.
+Leandro Santos, LS AGI Brasil. Contato: lslicitacoes22@gmail.com
 
-> Generated documents are drafts. Legal review by the contracting body is always required. / Os documentos gerados são minutas e exigem revisão jurídica do órgão.
+- [LS AGI Brasil](https://leandro2025-oficial.github.io/LS-AGI-BRASIL/): site institucional.
+- [CicloGov](https://leandro2025-oficial.github.io/fiscalize/): suíte para o órgão público.
+- [LS Licitante](https://leandro2025-oficial.github.io/ls-busca/): produto comercial para empresas que vendem ao governo, com acesso por convite.
 
-## Contributing / Contribuindo
-
-Pull requests are welcome. Please open an issue first to discuss what you would like to change. This project follows a TDD-first workflow.
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
-
-## Maintainer / Mantenedor
-
-Leandro Santos — [LEANDRO2025-OFICIAL](https://github.com/LEANDRO2025-OFICIAL) — lslicitacoes22@gmail.com
-
-Part of the **LS AGI BRASIL** GovTech initiative (open-sourcing Brazilian public-procurement tooling).
+Os documentos gerados são minutas e exigem revisão jurídica do órgão.
