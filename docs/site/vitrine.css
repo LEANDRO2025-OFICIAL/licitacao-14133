@@ -185,3 +185,10 @@ footer .ressalva { flex-basis: 100%; max-width: 860px; }
   .hero .acoes .btn, .final .acoes .btn { flex: 1 1 100%; }
 }
 #amostra-grade { margin-top: 48px; }
+.term pre.quebra { white-space: pre-wrap; overflow-wrap: anywhere; }
+.niveis .sig { letter-spacing: 0; }
+.familia { list-style: none; margin-top: 28px; border-top: 1px solid var(--linha); max-width: 640px; }
+.familia li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--linha); font-size: 15px; }
+.familia a { font-weight: 600; color: var(--azul); text-underline-offset: 3px; }
+.familia span { color: var(--suave); }
+@media (max-width: 600px) { .familia li { grid-template-columns: 1fr; } }
