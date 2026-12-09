@@ -5,7 +5,7 @@ from radar.entidade import TipoEntidade, classificar_entidade, nivel_tribunal_de
 
 def test_classifica_municipio_antionio_joao():
     assert (
-        classificar_entidade("Município de Antônio João/MS") is TipoEntidade.MUNICIPAL
+        classificar_entidade("Município Exemplo/MS") is TipoEntidade.MUNICIPAL
     )
 
 

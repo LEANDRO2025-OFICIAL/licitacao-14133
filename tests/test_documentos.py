@@ -15,7 +15,7 @@ from radar.entidade import TipoEntidade
 from radar.tc_analise import analise_critica
 
 DADOS = {
-    "orgao": "Município de Antônio João/MS",
+    "orgao": "Município Exemplo/MS",
     "objeto": "Suprimentos",
     "modalidade": "Pregão",
     "valor": "R$ 1.000.000,00",
@@ -80,5 +80,5 @@ def test_gerar_analise_recurso_tem_analise():
 
 def test_gerar_inclui_orgao_objeto_modalidade():
     txt = gerar_edital(DADOS)
-    assert "Antônio João" in txt
+    assert "Município Exemplo" in txt
     assert "Pregão" in txt
