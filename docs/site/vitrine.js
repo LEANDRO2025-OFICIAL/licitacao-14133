@@ -79,7 +79,29 @@
     });
   }
 
-  /* Apenas atributos da gravura mudam. O texto permanece disponível em todas as etapas. */
+  // As folhas se alinham em sequência. O carimbo continua legível no leque estático.
+  function empilhar(fixo) {
+    const pilha = $('.pilha');
+    const [demanda, referencia, minuta] = $$('.via', pilha);
+    gsap.timeline({
+      defaults: { duration: .55, ease: 'power2.inOut' },
+      scrollTrigger: {
+        trigger: fixo ? $('.docs') : pilha,
+        start: fixo ? 'top 25%' : 'top 85%',
+        end: fixo ? '75% 65%' : 'center 42%',
+        scrub: .3
+      }
+    })
+      .to(demanda, { attr: { transform: 'translate(22 -14) rotate(3 294 259)' } }, 0)
+      .to(referencia, { attr: { transform: 'translate(11 -7) rotate(1.5 294 259)' } }, .16)
+      .to(minuta, { attr: { transform: 'translate(0 0) rotate(0 294 259)' } }, .32)
+      .to($('.carimbo', pilha), {
+        attr: { transform: 'translate(294 378) scale(1.18) translate(-294 -378)' },
+        duration: .14, ease: 'power1.out', repeat: 1, yoyo: true
+      }, .78);
+  }
+
+  // As animações só mudam classes e atributos SVG, sem estilos inline.
   function iniciarMovimento() {
     if (!window.gsap || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
@@ -122,7 +144,33 @@
           duration: .62
         }, .38);
 
-      return () => h.classList.remove('mov');
+      gsap.fromTo($('.gravura-retrato g'),
+        { attr: { transform: 'translate(0 -24) rotate(-6)' } },
+        { attr: { transform: 'translate(0 24) rotate(6)' }, ease: 'none',
+          scrollTrigger: { trigger: '#fundador', start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+
+      const trechos = $$('.tres > div, .docs li, .niveis > div, .fundador-numero, .fundador-trajetoria > div');
+      trechos.forEach(el => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 96%',
+          once: true,
+          onEnter: () => el.classList.add('revelado')
+        });
+      });
+
+      return () => {
+        h.classList.remove('mov');
+        trechos.forEach(el => el.classList.remove('revelado'));
+      };
+    });
+
+    midia.add({
+      movimento: '(prefers-reduced-motion: no-preference)',
+      fixo: '(min-width: 761px) and (min-height: 701px)'
+    }, ({ conditions }) => {
+      if (conditions.movimento) empilhar(conditions.fixo);
     });
     // Quando há duas colunas, seguir o mesmo valor da entrada até a saída.
     midia.add('(min-width: 991px) and (prefers-reduced-motion: no-preference)', function () {
