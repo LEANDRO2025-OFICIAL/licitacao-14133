@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 390">
+  <defs>
+    <linearGradient id="papel" x1=".2" y1=".2" x2="1" y2=".8">
+      <stop stop-color="#fffefa"/><stop offset=".67" stop-color="#fbf8ef"/><stop offset="1" stop-color="#f3ecda"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="287" height="389" rx="3" fill="url(#papel)" stroke="#c9bea9"/>
+  <path d="M10 10H278V380H10Z" stroke="#ccbd9e" stroke-width=".8" fill="none"/>
+  <g text-anchor="middle" fill="#122b45" font-family="serif" font-weight="bold">
+    <text x="144" y="58" font-size="20">Estudo Técnico Preliminar</text>
+    <text x="144" y="86" font-size="16" letter-spacing="2">ETP</text>
+  </g>
+  <path d="M28 80H108M180 80H260" stroke="#b28d49"/>
+  <g font-family="serif" font-size="15" fill="#1a3349">
+    <text x="28" y="121" font-weight="bold">Objeto</text>
+    <text x="28" y="143">Papel A4</text>
+    <text x="28" y="205" font-weight="bold">Modalidade</text>
+    <text x="28" y="227">Pregão</text>
+  </g>
+  <path stroke="#718090" stroke-opacity=".55" stroke-width="2.5" d="M28 157h232M28 167h209M28 177h163M28 241h232M28 251h220M28 261h184M28 271h137"/>
+  <text x="144" y="361" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#525c63">Exemplo fictício</text>
+</svg>
