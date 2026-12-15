@@ -90,7 +90,6 @@
       h.classList.add('mov');
       const fluxo = $('.fluxo');
       const [dfd, tr, etp] = $$('.via', fluxo);
-      const selo = $('.selo', fluxo);
       const pulso = $('.pulso', fluxo);
 
       // Na chegada, as três vias se abrem em leque. A rolagem atua nos grupos
@@ -101,8 +100,7 @@
           .from($('.editor', fluxo), { attr: { x: 54, y: 84 } }, 0)
           .from(dfd, { attr: { x: 254, y: 144, transform: 'rotate(-4 487 302)' } }, .12)
           .from(tr, { attr: { x: 251, y: 148, transform: 'rotate(-4 466 329)' } }, .22)
-          .from(etp, { attr: { x: 231, y: 152 } }, .32)
-          .from(selo, { attr: { x: 430, y: 400, width: 170, height: 207 }, duration: .52, ease: 'back.out(1.6)' }, .55);
+          .from(etp, { attr: { transform: 'translate(-66 -8)' } }, .32);
       }
 
       // O pulso sai do JSON, atravessa as trilhas e chega às folhas.

@@ -109,7 +109,6 @@ nav .btn { padding: .7rem 1.22rem; font-size: .94rem; }
 .fluxo { width: 108%; margin-left: -1%; overflow: visible; pointer-events: none; }
 .editor { filter: drop-shadow(2px 15px 15px #071f3933) drop-shadow(0 2px 2px #071f3933); }
 .via { filter: drop-shadow(3px 6px 6px #4d34172b) drop-shadow(0 18px 17px #4d34171a); }
-.selo { filter: drop-shadow(1px 3px 2px #4d341747); }
 .fatos {
   grid-column: 1/-1;
   list-style: none;
