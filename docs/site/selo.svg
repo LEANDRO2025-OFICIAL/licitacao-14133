@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-60 -60 120 154">
+  <defs>
+    <linearGradient id="ouro" x2=".83" y2=".9">
+      <stop stop-color="#a06718"/><stop offset=".18" stop-color="#ecc174"/>
+      <stop offset=".36" stop-color="#ffdf94"/><stop offset=".59" stop-color="#be842d"/>
+      <stop offset=".82" stop-color="#e7b961"/><stop offset="1" stop-color="#915310"/>
+    </linearGradient>
+    <linearGradient id="fita">
+      <stop stop-color="#0b1a32"/><stop offset=".63" stop-color="#254666"/><stop offset="1" stop-color="#102039"/>
+    </linearGradient>
+    <g id="ponta">
+      <path d="M-16 14h32v73L0 75l-16 12Z" fill="url(#fita)"/>
+      <path d="M-12 15v68M12 15v68" stroke="#e8bb6e"/>
+    </g>
+    <path id="folha" d="M0-49Q-23-30 0 0Q23-30 0-49Z" fill="none" stroke="#87541b" stroke-width=".7"/>
+    <g id="flor">
+      <use xlink:href="#folha"/><use xlink:href="#folha" transform="rotate(10)"/>
+      <use xlink:href="#folha" transform="rotate(20)"/><use xlink:href="#folha" transform="rotate(30)"/>
+      <use xlink:href="#folha" transform="rotate(40)"/><use xlink:href="#folha" transform="rotate(50)"/>
+    </g>
+  </defs>
+  <use xlink:href="#ponta" transform="rotate(23)"/><use xlink:href="#ponta" transform="rotate(-22)"/>
+  <circle r="48" fill="url(#ouro)" stroke="#925719" stroke-width="2"/>
+  <circle r="48" fill="none" stroke="url(#ouro)" stroke-width="11" stroke-dasharray=".8 7.58" stroke-linecap="round"/>
+  <use xlink:href="#flor"/><use xlink:href="#flor" transform="rotate(60)"/>
+  <use xlink:href="#flor" transform="rotate(120)"/><use xlink:href="#flor" transform="rotate(180)"/>
+  <use xlink:href="#flor" transform="rotate(240)"/><use xlink:href="#flor" transform="rotate(300)"/>
+  <circle r="38" fill="url(#ouro)" stroke="#ffedaa" stroke-width="2"/>
+  <circle r="34" fill="none" stroke="#714116" stroke-width="2.5" stroke-dasharray=".3 4.15" stroke-linecap="round"/>
+  <circle r="30" fill="none" stroke="#75471b"/>
+  <circle r="28" fill="url(#ouro)" stroke="#ffdc81" stroke-width="1.4"/>
+  <path d="M0-23 6-7 22-7 9 4 14 20 0 11-14 20-9 4-22-7-6-7Z" fill="#9a621f" stroke="#ffebaa"/>
+  <path fill="#ffe39a" d="M0 0V-23L6-7ZM0 0 22-7 9 4ZM0 0 14 20 0 11ZM0 0-14 20-9 4ZM0 0-22-7-6-7Z"/>
+</svg>

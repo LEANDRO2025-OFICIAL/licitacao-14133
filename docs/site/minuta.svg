@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 288 390">
+  <defs>
+    <linearGradient id="papel" x1=".2" y1=".2" x2="1" y2=".8">
+      <stop stop-color="#fffefa"/><stop offset=".67" stop-color="#fbf8ef"/><stop offset="1" stop-color="#f3ecda"/>
+    </linearGradient>
+    <g id="coluna" stroke-width=".8">
+      <path d="M-3 0h6l-1 2v16l1 2h-6l1-2V2Z" fill="#fffdf6"/>
+      <path d="M-2 2h4M-2 18h4M0 3v14"/>
+    </g>
+    <g id="ramo" fill="#203a53" stroke="none">
+      <path d="M-21 3Q-48-1-46-29Q-45-3-21 3"/>
+      <path d="M-46-21q-6-9 1-16q2 7-1 16M-45-15q-9-4-9-14q7 7 9 14M-43-10q-9-1-12-10q9 4 12 10M-38-4q-10 1-14-7q10 3 14 7M-28 1q-10 5-17-2q6-1 17 2M-45-16q-1-9 5-12q-1 8-5 12M-42-9q-4-8 2-13q1 8-2 13M-37-4q-5-6-2-12q4 5 2 12M-30 0q-6-3-5-10q4 2 5 10"/>
+    </g>
+  </defs>
+  <rect x=".5" y=".5" width="287" height="389" rx="3" fill="url(#papel)" stroke="#c9bea9"/>
+  <path d="M10 10H278V380H10Z" stroke="#ccbd9e" stroke-width=".8" fill="none"/>
+  <g transform="translate(144 69) scale(.89)" fill="#19354e" stroke="#19354e">
+    <use xlink:href="#ramo"/><use xlink:href="#ramo" transform="scale(-1 1)"/>
+    <path d="M-35 0h70M-32-3h64M-30-6h60M-30-28h60M-33-31h66L0-46Z" stroke-width="1.6"/>
+    <path d="M-22-33H22L0-43Z" fill="none" stroke="#fffdf6"/>
+    <circle r="2" cy="-37" fill="#fffdf6"/>
+    <g transform="translate(0 -27)">
+      <use xlink:href="#coluna" x="-25"/><use xlink:href="#coluna" x="-15"/><use xlink:href="#coluna" x="-5"/>
+      <use xlink:href="#coluna" x="5"/><use xlink:href="#coluna" x="15"/><use xlink:href="#coluna" x="25"/>
+    </g>
+  </g>
+  <g text-anchor="middle" fill="#122b45" font-family="serif" font-weight="bold">
+    <text x="144" y="96" font-size="19">Estudo Técnico Preliminar</text>
+    <text x="144" y="116" font-size="14" letter-spacing="2">ETP</text>
+  </g>
+  <path d="M28 131H135M153 131H260" stroke="#b28d49"/>
+  <path d="m144 127 4 4-4 4-4-4z" fill="#b28d49"/>
+  <g font-family="serif" font-size="13" fill="#1a3349">
+    <text x="28" y="157" font-weight="bold">Objeto</text>
+    <text x="28" y="176">Papel A4</text>
+    <text x="28" y="230" font-weight="bold">Modalidade</text>
+    <text x="28" y="249">Pregão</text>
+  </g>
+  <path stroke="#718090" stroke-opacity=".55" stroke-width="2.5" d="M28 188h232M28 197h209M28 206h163M28 261h232M28 270h220M28 279h184M28 288h137"/>
+  <path d="M28 345H151" stroke="#9da1a0"/>
+  <path fill="none" stroke="#243e5b" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" d="M39 336c17-13 56-16 55-26s-49 43-36 32q27-25 27-19l-7 12q18-18 10-1l13-10-4 7c17-7 42-38 32-29s-27 39-19 35l15-10-5 7 17-4m-95 12q49-14 103-18"/>
+  <text x="28" y="362" font-family="sans-serif" font-size="11" fill="#525c63">Exemplo fictício</text>
+</svg>
