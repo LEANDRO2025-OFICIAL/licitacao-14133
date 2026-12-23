@@ -145,6 +145,5 @@ html.cena-mov .autor-foto img { transform: scale(calc(1.22 - var(--p, 0) * .2));
 footer { padding: 32px 0 44px; font-size: 15px; color: var(--suave); }
 footer .int { display: grid; gap: 8px; }
 
-@media (max-width: 1080px) { nav .lk:not([lang]) { display: none; } }
-@media (max-width: 420px) { .marca { font-size: 18px; } .topo .int { gap: 10px; } nav { gap: 14px; } nav .btn { padding-inline: 13px; } }
+@media (max-width: 420px) { .marca { font-size: 18px; } .topo .int { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .btn, .pedido, .etapas button::before { transition: none; } .btn:hover { transform: none; } }
