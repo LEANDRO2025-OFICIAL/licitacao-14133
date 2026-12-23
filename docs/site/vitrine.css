@@ -26,7 +26,7 @@ h1, h2, h3, .marca { font-family: var(--serifa); font-weight: 600; letter-spacin
 .pular { position: absolute; left: -9999px; top: 8px; background: #fff; color: #0d213d; padding: 8px 14px; border-radius: 8px; z-index: 50; }
 .pular:focus { left: 8px; }
 
-.topo { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+.topo { position: sticky; top: 0; z-index: 20; background: var(--fundo); border-bottom: 1px solid var(--linha); }
 .topo .int { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--topo-alt); }
 .marca { font-size: 22px; color: var(--tinta); text-decoration: none; white-space: nowrap; }
 nav { display: flex; align-items: center; gap: 24px; }
@@ -39,7 +39,7 @@ nav .lk:hover, nav .lk[aria-current] { text-decoration: underline 2px; text-deco
 .btn:disabled { opacity: .5; cursor: default; transform: none; }
 nav .btn { min-height: 40px; padding: 6px 17px; font-size: 15px; }
 
-.secao { padding-block: var(--respiro); }
+.secao { padding-block: var(--respiro); overflow-x: clip; }
 .secao h2 { font-size: clamp(38px, 5.7vw, 92px); letter-spacing: -.042em; line-height: 1; max-width: 13em; }
 .lead { margin-top: 30px; max-width: 37em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.55; color: var(--suave); }
 
@@ -69,12 +69,13 @@ nav .btn { min-height: 40px; padding: 6px 17px; font-size: 15px; }
 .etapas .falta { color: var(--ambar); }
 .etapas [aria-current] { background: var(--papel); color: var(--tinta); }
 .etapas [aria-current]::before { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 25%, transparent); }
-.folhas { position: relative; display: grid; gap: 0; align-items: start; }
+.folhas { position: relative; display: grid; align-items: start; min-height: 520px; }
 .folha { background: #fffefa; color: #0d213d; border-radius: 4px; padding: clamp(24px, 3vw, 46px); box-shadow: 0 30px 60px #0006; min-width: 0; }
 .folha h3 { font-size: clamp(25px, 2.3vw, 36px); }
 .folha .origem { margin: 10px 0 22px; padding-bottom: 18px; border-bottom: 2px solid #c9d3d9; color: #3e5164; font-size: 15px; line-height: 1.45; }
 .folha p + p { margin-top: 12px; }
-.folha mark { display: inline-block; background: #bfeadf; color: #0a3d36; font-weight: 600; border-radius: 5px; padding: 0 7px; }
+.folha mark { display: inline-block; background: #bfeadf; color: #0a3d36; font-weight: 600; border-radius: 5px; padding: 0 6px; margin-inline: -1px; }
+.folha .junto { white-space: nowrap; }
 .folha .pendente { background: #faefd8; color: #6a410a; border-left: 4px solid #b9843a; padding: 10px 14px; line-height: 1.45; }
 .folha .pendente strong { display: block; }
 .folha-antes { display: none; }
@@ -84,10 +85,9 @@ nav .btn { min-height: 40px; padding: 6px 17px; font-size: 15px; }
 @media (min-width: 1000px) {
   .mesa { grid-template-columns: 230px 1fr; }
   .etapas { flex-direction: column; flex-wrap: nowrap; }
-  .folhas { grid-template-columns: 1fr 1.32fr; min-height: 500px; }
+  .folhas { grid-template-columns: 1fr 1.32fr; min-height: 540px; }
   .folha-antes { display: block; transform: rotate(-2.2deg); margin: 38px -26px 0 0; filter: brightness(.72); padding-right: 46px; box-shadow: none; }
   .folha-antes h3 { font-size: 24px; }
-  .folha-antes[hidden] { display: block; visibility: hidden; }
   .folha-agora { position: relative; z-index: 1; }
 }
 

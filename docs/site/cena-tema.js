@@ -17,7 +17,7 @@
       if (k) { x -= Math.sin(giro) * .035 * (1 - abre); z -= Math.cos(giro) * .035 * (1 - abre); }
       f.push({ x: x + dx / 2, z: z + dz / 2, h: h }); x += dx; z += dz;
     }
-    var ancora = via([0, 3, 4.4, 0], e), q = Math.floor(ancora), r = ancora - q, anel = suave(e - 2);
+    var ancora = via([0, 2.2, 1.55, 0], e), q = Math.floor(ancora), r = ancora - q, anel = suave(e - 2);
     f.forEach(function (p) { cx += p.x / N; cz += p.z / N; });
     var ax = (f[q].x + (f[Math.min(N - 1, q + 1)].x - f[q].x) * r), az = (f[q].z + (f[Math.min(N - 1, q + 1)].z - f[q].z) * r);
     ax += (cx - ax) * anel; az += (cz - az) * anel;
@@ -46,8 +46,8 @@
     entradas: '.secao h2, .secao .lead, .trava, .limites li, .fatos > div, .citacoes li',
     fundo: '#08162b', brilho: '#1d4a8c', nevoa: [15, 40], poses: 4, deriva: [0, 0, 0, 0], raio: 10, recuo: 1.3, objetos: objetos,
     camera: [
-      { o: [0, .25, 5.1], a: [0, 0, 0], lado: .62 }, { o: [-3.2, 1.9, 9.4], a: [.3, -.1, 0], lado: .62 },
-      { o: [-1.6, .9, 7.6], a: [.5, -.1, 0], lado: .56 }, { o: [0, 4.6, 12.4], a: [0, -.2, 0], lado: .62 }
+      { o: [0, .25, 5.1], a: [0, 0, 0], lado: .62 }, { o: [-3.4, 2.1, 9.8], a: [-.2, -.1, 0], lado: .72 },
+      { o: [-2, 1.1, 9.4], a: [.1, -.1, 0], lado: .72 }, { o: [0, 3.5, 10.8], a: [0, -.1, 0], lado: .64 }
     ],
     folhas: [
       doc('Preciso de material\nde limpeza para as\n12 escolas da rede.\nEntrega todo mês,\nem cada escola.', 'Pedido de exemplo, fictício', 'texto', { cor: '#00695d' }),

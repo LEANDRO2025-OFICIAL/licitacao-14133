@@ -7,6 +7,7 @@
   // No texto, {chave} é um dado que veio do pedido e segue marcado em cada documento.
   var PEDIDOS = {
     limpeza: {
+      frase: '“Preciso de {objeto} para as {local} da rede. São {qtd}, com entrega em até {prazo} depois de cada pedido.”',
       objeto: 'material de limpeza', qtd: '1.200 frascos', prazo: '10 dias', local: '12 escolas', ata: true,
       necessidade: 'Manter as escolas limpas durante o ano letivo.',
       plano: 'Previsto no plano anual, item 14.',
@@ -15,6 +16,7 @@
       risco: 'Entrega fora da especificação. Resposta: recusar o lote e pedir a troca.', faltas: {}
     },
     ar: {
+      frase: '“Precisamos de {objeto} nos {local}. São {qtd}, com técnico em até {prazo}. Não estava no plano.”',
       objeto: 'manutenção de ar-condicionado', qtd: '48 aparelhos', prazo: '24 horas', local: '9 postos de saúde', ata: false,
       necessidade: 'Evitar que as salas de atendimento parem no verão.',
       plano: 'Fora do plano anual. Justificativa: o contrato anterior terminou antes do previsto.',
@@ -24,6 +26,7 @@
       faltas: { dfd: 'Indicar o regulamento do órgão que permite alterar o plano anual.', etp: 'Indicar o regulamento do órgão que permite alterar o plano anual.' }
     },
     uniforme: {
+      frase: '“Queremos {objeto}: {qtd}, entregues no {local} em até {prazo}. Se der, com prioridade para empresas da região.”',
       objeto: 'uniformes escolares', qtd: '1.600 conjuntos', prazo: '45 dias', local: 'almoxarifado da educação', ata: false,
       necessidade: 'Entregar uniforme aos alunos antes do início das aulas.',
       plano: 'Previsto no plano anual, item 31.',
@@ -33,6 +36,7 @@
       faltas: { etp: 'Juntar a conta que levou a 1.600 conjuntos. E completar o estudo de fornecedores: há duas ME/EPP, o mínimo é três.', tr: 'Quantidade ainda sem memória de cálculo.', edital: 'Benefício regional não se aplica com duas empresas.' }
     }
   };
+  var PEDIDO = ['pedido', 'O pedido', 'Escrito em linguagem comum.', ['=frase']];
   var DOCS = [
     ['dfd', 'Documento de Formalização da Demanda', 'Vem do pedido que você escreveu.', ['Objeto: {objeto}.', 'Quantidade: {qtd}.', '=necessidade', '=plano']],
     ['etp', 'Estudo Técnico Preliminar', 'Vem do DFD e das respostas do pedido.', ['Objeto: {objeto}, para {local}.', 'Quantidade estimada: {qtd}.', '=memoria', '=exigencia']],
@@ -49,7 +53,7 @@
   var antes = raiz.querySelector('.folha-antes'), agora = raiz.querySelector('.folha-agora'), placar = raiz.querySelector('.placar');
   var toca = d.getElementById('tocar'), segue = d.getElementById('seguinte');
   var botoes = Array.from(raiz.querySelectorAll('.etapas button')), escolhas = Array.from(d.querySelectorAll('.pedido'));
-  var chave = 'limpeza', lista = [], passo = 0, relogio = 0;
+  var chave = 'limpeza', lista = [], passo = 0, pronto = false, relogio = 0;
 
   function no(tag, texto, classe) { var e = d.createElement(tag); if (texto) e.textContent = texto; if (classe) e.className = classe; return e; }
   function escrever(folha, doc, p) {
@@ -57,9 +61,10 @@
     doc[3].forEach(function (linha) {
       var texto = linha[0] === '=' ? p[linha.slice(1)] : linha, el = no('p');
       if (!texto) return;
-      texto.split(/(\{\w+\})/).forEach(function (t) {
-        var c = /^\{(\w+)\}$/.exec(t); if (!c) { el.append(t); return; }
-        var m = no('mark', p[c[1]]); m.dataset.dado = c[1]; el.append(m);
+      texto.split(/(\{\w+\}[.,]?)/).forEach(function (t) {
+        var c = /^\{(\w+)\}([.,]?)$/.exec(t); if (!c) { el.append(t); return; }
+        var m = no('mark', p[c[1]]); m.dataset.dado = c[1];
+        var junto = no('span', '', 'junto'); junto.append(m, c[2]); el.append(junto);
       });
       itens.push(el);
     });
@@ -68,10 +73,10 @@
   }
 
   function mostrar(n) {
-    var p = PEDIDOS[chave], anda = n > 0 && n === passo + 1 && !calma.matches, de = {};
-    if (anda) agora.querySelectorAll('mark').forEach(function (m) { de[m.dataset.dado] = m.getBoundingClientRect(); });
+    var p = PEDIDOS[chave], anda = pronto && n === passo + 1 && !calma.matches, de = {};
+    if (anda && n) agora.querySelectorAll('mark').forEach(function (m) { de[m.dataset.dado] = m.getBoundingClientRect(); });
     passo = n;
-    antes.hidden = !n; if (n) escrever(antes, lista[n - 1], p);
+    escrever(antes, n ? lista[n - 1] : PEDIDO, p);
     escrever(agora, lista[n], p);
     if (anda) {
       if (antes.offsetParent) antes.querySelectorAll('mark').forEach(function (m) { de[m.dataset.dado] = m.getBoundingClientRect(); });
@@ -96,21 +101,21 @@
   function parar() { clearInterval(relogio); relogio = 0; toca.textContent = passo === lista.length - 1 ? 'Montar de novo' : 'Montar o processo'; }
   function tocar() {
     if (relogio) { parar(); return; }
-    if (passo === lista.length - 1) mostrar(0);
+    if (passo === lista.length - 1) { passo = -1; mostrar(0); }
     toca.textContent = 'Pausar';
     relogio = setInterval(function () { mostrar(passo + 1); }, 2600);
   }
   function escolher(k) {
     chave = k; lista = DOCS.filter(function (x) { return x[0] !== 'ata' || PEDIDOS[k].ata; });
     escolhas.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pedido === k)); });
-    mostrar(0); parar();
+    passo = -1; mostrar(0); parar();
   }
 
   escolhas.forEach(function (b) { b.addEventListener('click', function () { escolher(b.dataset.pedido); if (!calma.matches) tocar(); }); });
   botoes.forEach(function (b) { b.addEventListener('click', function () { mostrar(lista.findIndex(function (x) { return x[0] === b.dataset.doc; })); parar(); }); });
   toca.addEventListener('click', tocar);
   segue.addEventListener('click', function () { mostrar(passo + 1); parar(); });
-  escolher('limpeza');
+  escolher('limpeza'); pronto = true;
 
   // Seção atual no cabeçalho.
   var links = Array.from(d.querySelectorAll('nav .lk'));
