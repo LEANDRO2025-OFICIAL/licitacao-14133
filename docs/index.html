@@ -14,10 +14,12 @@
 <link rel="icon" href="site/icone.svg">
 <script src="site/endereco.js" defer></script>
 <link rel="stylesheet" href="site/vitrine.css">
+<link rel="stylesheet" href="site/menu.css">
 <link rel="stylesheet" href="site/abertura.css">
 <script src="site/cena3d.js" defer></script>
 <script src="site/cena-tema.js" defer></script>
 <script src="site/abertura.js" defer></script>
+<script src="site/menu.js" defer></script>
 <script src="site/vitrine.js" defer></script>
 </head>
 <body>
@@ -26,7 +28,8 @@
 <header class="topo">
   <div class="int">
     <a class="marca" href="#conteudo">CicloGov Documentos</a>
-    <nav aria-label="Principal">
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Principal">
       <a class="lk" href="#demonstracao">Demonstração</a>
       <a class="lk" href="#pontos">Onde trava</a>
       <a class="lk" href="#tribunais">Tribunais de Contas</a>
