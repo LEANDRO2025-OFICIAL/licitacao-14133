@@ -5,34 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>licitacao-14133: documentos do processo licitatório a partir de um JSON</title>
-<meta name="description" content="Ferramenta em Python que monta a estrutura de nove documentos do processo licitatório (DFD, ETP, TR, edital, minutas, parecer, impugnação e recurso) conforme a Lei nº 14.133/2021 e lista pontos de atenção do Tribunal de Contas aplicável ao órgão.">
-<meta property="og:title" content="licitacao-14133">
-<meta property="og:description" content="Ferramenta que monta os documentos do processo licitatório a partir de um JSON, conforme a Lei nº 14.133/2021.">
+<title>CicloGov Documentos: do pedido ao processo de contratação montado</title>
+<meta name="description" content="Módulo do CicloGov para órgãos públicos. O servidor escreve o pedido e recebe as minutas encadeadas da contratação: DFD, ETP, mapa de riscos, termo de referência, edital e anexos. Em desenvolvimento, por demonstração.">
+<meta property="og:title" content="CicloGov Documentos">
+<meta property="og:description" content="Você faz o pedido. O processo sai montado, documento por documento, para a equipe revisar.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0d1b2e">
+<meta name="theme-color" content="#08162b">
 <link rel="icon" href="site/icone.svg">
+<script src="site/endereco.js" defer></script>
 <link rel="stylesheet" href="site/vitrine.css">
 <link rel="stylesheet" href="site/abertura.css">
 <script src="site/cena3d.js" defer></script>
 <script src="site/cena-tema.js" defer></script>
 <script src="site/abertura.js" defer></script>
+<script src="site/vitrine.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo" id="topo">
+<header class="topo">
   <div class="int">
-    <a class="marca" href="#conteudo" aria-label="licitacao-14133, início">licitacao-14133</a>
+    <a class="marca" href="#conteudo">CicloGov Documentos</a>
     <nav aria-label="Principal">
-      <div class="atalhos">
-        <a class="lk" href="#documentos">Documentos</a>
-        <a class="lk" href="#tribunais">Tribunal de Contas</a>
-        <a class="lk" href="#amostra">Demonstração</a>
-        <a class="lk" href="#limites">Limites</a>
-      </div>
-      <a class="lk" href="#english" lang="en" hreflang="en"><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
-      <a class="btn btn-pri" href="mailto:lslicitacoes22@gmail.com?subject=licitacao-14133"><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contato</a>
+      <a class="lk" href="#demonstracao">Demonstração</a>
+      <a class="lk" href="#pontos">Onde trava</a>
+      <a class="lk" href="#tribunais">Tribunais de Contas</a>
+      <a class="lk" href="#limites">Limites</a>
+      <a class="lk" href="#english" lang="en" aria-label="Summary in English">EN</a>
+      <a class="btn" href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20CicloGov%20Documentos">Contato</a>
     </nav>
   </div>
 </header>
@@ -42,276 +42,154 @@
   <div class="palco3d-fixo">
     <canvas class="palco3d-tela" aria-hidden="true"></canvas>
     <div class="fala fala-abre">
-      <p class="cena-publico">Ferramenta para quem redige o processo licitatório no órgão público</p>
-      <h1>Os documentos do processo licitatório, a partir de um JSON.</h1>
-      <p>Informe órgão, objeto, modalidade, valor e prazo uma única vez. O <code>licitacao-14133</code> monta a estrutura de nove documentos, do DFD à análise de recurso, e lista pontos de conferência conforme a esfera do órgão (municipal, estadual ou federal). O resultado é um esqueleto para a equipe preencher e revisar.</p>
-      <div class="cena-acoes"><a href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20licitacao-14133">Pedir demonstração</a><a href="#documentos">Ver os nove documentos</a></div>
+      <p class="cena-publico">Para quem prepara contratações no órgão público</p>
+      <h1>Você faz o pedido. O processo sai montado, documento por documento.</h1>
+      <p>Escreva o que o órgão precisa, em linguagem comum. O CicloGov Documentos prepara as minutas da contratação, uma a partir da outra.</p>
+      <div class="cena-acoes"><a href="#demonstracao">Ver um pedido virar processo</a><a href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20CicloGov%20Documentos">Pedir demonstração</a></div>
     </div>
     <div class="fala">
-      <h2>Um arquivo. Nove documentos.</h2>
-      <p>Da formalização da demanda à análise de recurso, todos com o mesmo órgão, objeto, valor e prazo. Nenhuma cópia diverge da outra.</p>
+      <h2>Uma folha abre todas as outras.</h2>
+      <p>DFD, estudo técnico, pesquisa de preços, mapa de riscos, termo de referência, edital e anexos. Ninguém começa do papel em branco.</p>
     </div>
     <div class="fala">
-      <h2>A conferência muda com a esfera.</h2>
-      <p>Municipal, estadual ou federal: seis pontos comuns a qualquer processo e um bloco específico, cada um com o dispositivo legal que o sustenta.</p>
-      <div class="cena-acoes"><a href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20licitacao-14133">Pedir demonstração</a><a href="#tribunais">Ver os pontos de conferência</a></div>
+      <h2>O dado entra uma vez e segue até o contrato.</h2>
+      <p>O objeto do pedido é o mesmo do estudo, do edital e da minuta de contrato. Cada documento registra de onde vieram os seus dados.</p>
+    </div>
+    <div class="fala">
+      <h2>O processo se fecha. A decisão é sua.</h2>
+      <p>Tudo sai como minuta, em Word. A equipe completa o que falta, revisa o texto, e o responsável assina.</p>
+      <div class="cena-acoes"><a href="#demonstracao">Montar um processo agora</a></div>
     </div>
   </div>
 </section>
-  <section class="hero sobe">
-    <div class="int capa-fatos">
-      <ul class="fatos">
-        <li><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>Python 3.10+</li>
-        <li><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10v10M3 7l9 5 9-5M7.5 4.5l9 5"/></svg>Sem dependências de execução</li>
-        <li><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Roda na sua máquina, sem rede</li>
-        <li><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v5m10-5v5M3 10h18m-12 5 2 2 4-4"/></svg>Acesso por demonstração</li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="bloco" id="porque">
-    <div class="int">
-      <div class="contexto">
-        <div class="term">
-          <div class="barra"><i></i><i></i><i></i><span>terminal</span></div>
-          <pre tabindex="0" role="region" aria-label="Saída do comando licitacao-14133 docs"><span class="ps">$ </span><span class="cm">licitacao-14133 docs</span>
-dfd
-etp
-tr
-edital
-minuta-contrato
-minuta-ata
-sugestao-parecer
-resposta-impugnacao
-analise-recurso-contraposicoes</pre>
-        </div>
-        <div>
-          <p class="rot">Por que importa</p>
-          <h2>O mesmo processo é escrito várias vezes, e cada cópia é uma chance de divergência.</h2>
-          <p class="lead">Toda contratação pública no Brasil passa por um conjunto extenso e padronizado de documentos, sujeito ao controle externo dos Tribunais de Contas. Boa parte desse trabalho ainda é feita à mão, documento por documento.</p>
-        </div>
-      </div>
-      <div class="tres">
-        <div>
-          <h3>Uma fonte de dados</h3>
-          <p>Órgão, número do processo, objeto, modalidade, valor e prazo entram em um único arquivo e saem iguais no cabeçalho de todos os documentos.</p>
-        </div>
-        <div>
-          <h3>Estrutura antes do texto</h3>
-          <p>Cada documento nasce com as seções esperadas. O que depende de decisão da equipe fica marcado com <span class="lacuna">[PREENCHER]</span>, à vista de quem revisa.</p>
-        </div>
-        <div>
-          <h3>Conferência antes de publicar</h3>
-          <p>A ferramenta identifica a esfera do órgão e lista pontos que o controle externo costuma cobrar, cada um com o dispositivo legal, para conferência antes da publicação.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="secao oque sobe" id="oque">
+  <div class="int">
+    <h2>Menos copiar e colar. Mais tempo para decidir.</h2>
+    <p class="lead">Preparar uma contratação pública é escrever sobre a mesma compra em vários documentos. Quando a quantidade muda em um e não muda no outro, o processo volta. O CicloGov Documentos é o módulo do CicloGov que mantém essa sequência coerente.</p>
+    <dl class="fatos">
+      <div><dt>Para quem é</dt><dd>Servidores das secretarias que pedem, da equipe de planejamento e do setor de licitações.</dd></div>
+      <div><dt>O que entrega</dt><dd>Minutas de DFD, ETP, plano da pesquisa de preços, mapa de riscos, TR, edital com o TR como Anexo I, modelo de proposta, modelos de declarações e contrato. Quando for registro de preços, também a ata.</dd></div>
+      <div><dt>Em que pé está</dt><dd>Em desenvolvimento. O acesso é por demonstração, com exemplos fictícios.</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <section class="bloco borda" id="documentos">
-    <div class="int">
-      <div class="indice">
-        <div>
-          <p class="rot">Os nove documentos</p>
-          <h2>Do planejamento à fase recursal, em Markdown.</h2>
-          <p class="lead">Um comando por documento: <code>licitacao-14133 gerar &lt;documento&gt; --dados dados-exemplo.json</code>. A saída vai para o terminal e pode ser redirecionada para um arquivo.</p>
-          <svg class="pilha" aria-hidden="true" focusable="false" viewBox="0 0 620 530">
-            <g class="via" transform="translate(-98 -5) rotate(-13 294 259)">
-              <image href="site/demanda.svg" x="150" y="64" width="314" height="390"/>
-            </g>
-            <g class="via" transform="translate(92 -5) rotate(13 294 259)">
-              <image href="site/referencia.svg" x="150" y="64" width="314" height="390"/>
-            </g>
-            <g class="via" transform="translate(0 34) rotate(-4 294 259)">
-              <image href="site/minuta.svg" x="150" y="64" width="288" height="390"/>
-              <image class="carimbo" href="site/selo.svg" x="192" y="358" width="204" height="40" transform="translate(294 378) scale(1) translate(-294 -378)"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-      <ol class="docs">
-        <li><h3>Documento de Formalização da Demanda</h3><code>dfd</code><p>Roteiro em nove itens: setor requisitante, responsável, objeto, justificativa da necessidade, quantidade, data prevista, estimativa preliminar de valor, grau de prioridade e vínculo ao PCA.</p></li>
-        <li><h3>Estudo Técnico Preliminar</h3><code>etp</code><p>Roteiro em 13 itens, da descrição da necessidade ao posicionamento conclusivo, um para cada inciso do art. 18, §1º, da Lei nº 14.133/2021.</p></li>
-        <li><h3>Termo de Referência</h3><code>tr</code><p>Alíneas de “a” a “j” do art. 6º, XXIII, da Lei nº 14.133/2021: objeto, fundamentação, solução, requisitos, execução, gestão, medição, seleção, valor e orçamento.</p></li>
-        <li><h3>Edital</h3><code>edital</code><p>Seções de objeto, modalidade, critérios de julgamento, prazo, consulta aos documentos, anexos e assinaturas.</p></li>
-        <li><h3>Minuta de Contrato</h3><code>minuta-contrato</code><p>Oito cláusulas de partida: partes, objeto, prazo, valor e pagamento, fiscalização, LGPD, rescisão e signatários.</p></li>
-        <li><h3>Minuta de Ata de Registro</h3><code>minuta-ata</code><p>Identificação da ata, partes, objeto, valor, prazo de execução, condições relevantes e declarações dos signatários.</p></li>
-        <li><h3>Sugestão de Parecer</h3><code>sugestao-parecer</code><p>Quadro com objeto, valor e prazo, seguido de fundamentação técnica, recomendação e observações a preencher.</p></li>
-        <li><h3>Resposta de Impugnação</h3><code>resposta-impugnacao</code><p>Identificação do pedido, resposta proposta, fundamentação legal e pedidos, prontos para receber o mérito.</p></li>
-        <li><h3>Análise de Recurso e Contraposições</h3><code>analise-recurso-contraposicoes</code><p>Resumo, pontos com decisão, contraposição e decisão final, com os pontos de conferência da esfera do órgão anexados ao fim.</p></li>
+<section class="secao noite" id="demonstracao">
+  <div class="int">
+    <h2>Escolha um pedido e siga o dado</h2>
+    <p class="lead">Os trechos em verde nasceram no pedido. Veja cada um passar para o documento seguinte. O que falta aparece em amarelo.</p>
+    <div class="pedidos" role="group" aria-label="Pedidos fictícios">
+      <button class="pedido" type="button" data-pedido="limpeza" aria-pressed="true"><strong>Material de limpeza para escolas</strong>“Preciso de material de limpeza para as 12 escolas da rede, com entrega todo mês.”</button>
+      <button class="pedido" type="button" data-pedido="ar" aria-pressed="false"><strong>Ar-condicionado dos postos</strong>“Os aparelhos dos 9 postos de saúde precisam de manutenção. Não estava no plano.”</button>
+      <button class="pedido" type="button" data-pedido="uniforme" aria-pressed="false"><strong>Uniformes escolares</strong>“Queremos 1.600 conjuntos e, se der, prioridade para empresas da região.”</button>
+    </div>
+    <div class="mesa" id="mesa">
+      <ol class="etapas" aria-label="Documentos do processo">
+        <li><button type="button" data-doc="dfd">DFD</button></li>
+        <li><button type="button" data-doc="etp">ETP</button></li>
+        <li><button type="button" data-doc="precos">Pesquisa de preços</button></li>
+        <li><button type="button" data-doc="riscos">Mapa de riscos</button></li>
+        <li><button type="button" data-doc="tr">Termo de referência</button></li>
+        <li><button type="button" data-doc="edital">Edital</button></li>
+        <li><button type="button" data-doc="proposta">Modelo de proposta</button></li>
+        <li><button type="button" data-doc="declaracoes">Declarações</button></li>
+        <li><button type="button" data-doc="ata">Ata de registro de preços</button></li>
+        <li><button type="button" data-doc="contrato">Contrato</button></li>
       </ol>
-      <p class="nota">O resultado é um esqueleto de trabalho. A ferramenta preenche o que veio no JSON e marca o restante com <span class="lacuna">[PREENCHER]</span>; redação final, mérito e conferência jurídica continuam com a equipe responsável.</p>
-    </div>
-  </section>
-
-  <section class="bloco escuro" id="tribunais">
-    <div class="int">
-      <div class="controle">
-        <p class="rot">Pontos de conferência do controle externo</p>
-        <h2>A esfera do órgão muda o que conferir. A ferramenta parte daí.</h2>
-        <p class="lead">O comando <code>tc-analise</code> lê o nome do órgão, classifica a esfera e devolve uma lista fixa de pontos de conferência: seis comuns a qualquer processo e um bloco específico da esfera identificada. Cada ponto traz o dispositivo legal que o sustenta.</p>
-        <div class="niveis">
-          <div>
-            <p class="sig">municipal</p>
-            <h3>Seis pontos comuns e três municipais</h3>
-            <p>Reconhecida por “município”, “municipal” ou “prefeitura” no nome do órgão. É também o padrão quando não há pista.</p>
-          </div>
-          <div>
-            <p class="sig">estadual</p>
-            <h3>Seis pontos comuns e três estaduais</h3>
-            <p>Reconhecida por “estado” ou “governo do estado”. Pode ser indicada à mão com <code>--entidade estadual</code>.</p>
-          </div>
-          <div>
-            <p class="sig">federal</p>
-            <h3>Seis pontos comuns e dois federais</h3>
-            <p>Reconhecida por “federal”, “nacional” ou “república”. Pode ser indicada à mão com <code>--entidade federal</code>.</p>
-          </div>
-        </div>
-      </div>
-      <div class="term">
-        <div class="barra"><i></i><i></i><i></i><span>licitacao-14133 tc-analise --dados dados-exemplo.json</span></div>
-        <pre tabindex="0" role="region" aria-label="Saída completa do comando tc-analise"><span class="ps">$ </span><span class="cm">licitacao-14133 tc-analise --dados dados-exemplo.json</span>
-<span class="tit"># Análise Crítica do TC aplicável</span>
-
-**Órgão:** Município Exemplo/MS
-**Tribunal de Contas:** Tribunal de Contas Municipal
-
-<span class="tit">## Pontos que seriam apontados:</span>
-
-- tc-01: Definir o prazo de pagamento coerente e uniforme entre EDITAL, TR, Minuta e Contrato. (Art. 92, V e VI, e art. 141 da Lei nº 14.133/2021.)
-- tc-02: Exigir justificativa técnica e econômica para o parcelamento ou não do objeto e conferir o tratamento diferenciado a ME/EPP. (Art. 18, §1º, VIII, art. 40, V, 'b', e art. 47, II, da Lei nº 14.133/2021; Súmula TCU nº 247; arts. 47 a 49 da LC nº 123/2006.)
-- tc-03: Designar fiscal do contrato e conferir as cláusulas de gestão e fiscalização da execução. (Art. 117 da Lei nº 14.133/2021.)
-- tc-04: Prever cláusulas de proteção de dados quando a execução envolver tratamento de dados pessoais. (Lei nº 13.709/2018 (LGPD).)
-- tc-05: Conferir a escolha da modalidade e o registro dos atos da sessão, preferencialmente em forma eletrônica. (Art. 17, §2º, e arts. 28 e 29 da Lei nº 14.133/2021.)
-- tc-06: Vedar o pagamento antecipado, salvo com justificativa prévia, previsão no edital e garantias. (Art. 145 da Lei nº 14.133/2021.)
-- tc-m01: Acompanhar os contratos já assinados e observar a ordem cronológica dos pagamentos. (Arts. 117 e 141 da Lei nº 14.133/2021.)
-- tc-m02: Exigir a planilha de preços com preço unitário e a memória de cálculo das quantidades. (Art. 18, §1º, IV e VI, e art. 23 da Lei nº 14.133/2021.)
-- tc-m03: Em município com até 20.000 habitantes, registrar se o processo usa os prazos de transição e até quando eles valem. (Art. 176 da Lei nº 14.133/2021.)</pre>
-      </div>
-      <p class="legenda">Saída completa da versão 0.1.0 para o arquivo <code>dados-exemplo.json</code> do repositório, sem edição. O órgão é fictício.</p>
-      <p class="aviso">A versão atual classifica apenas a esfera: não identifica a unidade da federação nem o tribunal específico, e não consulta decisões. O rótulo “Tribunal de Contas Municipal” na saída indica a esfera municipal; na maior parte dos estados, quem fiscaliza os municípios é o Tribunal de Contas do Estado. O catálogo serve como roteiro de conferência: confira cada dispositivo na fonte oficial antes de usá-lo em um processo.</p>
-    </div>
-  </section>
-
-  <section class="bloco" id="amostra">
-    <div class="int">
-      <p class="rot">Demonstração</p>
-      <h2>O que entra e o que sai.</h2>
-      <p class="lead">Abaixo, o arquivo <code>dados-exemplo.json</code> de demonstração e um trecho da saída gerada pela versão 0.1.0, sem edição. Órgão, processo e valores são fictícios.</p>
-      <div class="duas" id="amostra-grade">
-        <div class="entrada">
-          <h3>Entrada: <code>dados-exemplo.json</code></h3>
-          <div class="term">
-            <div class="barra"><i></i><i></i><i></i><span>dados-exemplo.json</span><button type="button" class="copiar" data-alvo="json-exemplo" aria-label="Copiar o conteúdo de dados-exemplo.json">Copiar</button></div>
-            <pre tabindex="0" role="region" aria-label="Conteúdo de dados-exemplo.json" id="json-exemplo">{
-    <span class="chave">"orgao"</span>: <span class="valor" data-campo="orgao">"Município Exemplo/MS"</span>,
-    <span class="chave">"objeto"</span>: <span class="valor" data-campo="objeto">"Suprimentos e materiais de limpeza"</span>,
-    <span class="chave">"modalidade"</span>: <span class="valor" data-campo="modalidade">"Pregão"</span>,
-    <span class="chave">"valor"</span>: <span class="valor">"R$ 1.000.000,00"</span>,
-    <span class="chave">"prazo"</span>: <span class="valor">"90 dias"</span>,
-    <span class="chave">"numero_processo"</span>: <span class="valor" data-campo="processo">"000/2026"</span>,
-    <span class="chave">"data_edital"</span>: <span class="valor">"10/12/2026"</span>
-}</pre>
-          </div>
-          <dl class="campos">
-            <div><dt>orgao</dt><dd>Nome do órgão contratante. Também define a esfera usada em <code>tc-analise</code>.</dd></div>
-            <div><dt>objeto</dt><dd>O que será contratado.</dd></div>
-            <div><dt>modalidade</dt><dd>Modalidade da licitação.</dd></div>
-            <div><dt>valor, prazo</dt><dd>Valor estimado e prazo, como texto.</dd></div>
-            <div><dt>numero_processo</dt><dd>Identificação do processo administrativo.</dd></div>
-            <div><dt>data_edital</dt><dd>Data do edital. Aceito no arquivo; os geradores da versão 0.1.0 ainda não o utilizam.</dd></div>
-          </dl>
-        </div>
-        <div class="entrada">
-          <h3>Saída: <code>gerar etp</code></h3>
-          <div class="term">
-            <div class="barra"><i></i><i></i><i></i><span>licitacao-14133 gerar etp --dados dados-exemplo.json</span></div>
-            <pre tabindex="0" role="region" aria-label="Trecho da saída do comando gerar etp"><span class="tit"># Estudo Técnico Preliminar (ETP)</span>
-
-**Órgão:** <span data-campo="orgao">Município Exemplo/MS</span>
-**Processo:** <span data-campo="processo">000/2026</span>
-**Objeto:** <span data-campo="objeto">Suprimentos e materiais de limpeza</span>
-**Modalidade:** <span data-campo="modalidade">Pregão</span>
-
-Base legal: Art. 6º, XX, e Art. 18, caput e §§1º e 2º, da Lei nº 14.133/2021.
-
-1. Descrição da necessidade da contratação, considerado o problema a ser
-   resolvido sob a perspectiva do interesse público.
-   - Necessidade: Suprimentos e materiais de limpeza
-
-2. Demonstração da previsão da contratação no Plano de Contratações Anual,
-   indicando o alinhamento com o planejamento da Administração.
-   - <span class="lac">[PREENCHER: PCA vigente]</span>
-
-3. Requisitos da contratação.
-   - <span class="lac">[PREENCHER]</span>
-
-4. Estimativas das quantidades, acompanhadas das memórias de cálculo e dos
-   documentos que lhes dão suporte (interdependências).
-   - <span class="lac">[PREENCHER]</span>
-
-5. Levantamento de mercado (análise das alternativas possíveis) e
-   justificativa técnica e econômica da escolha do tipo de solução.
-   - Alternativas analisadas: 3 ou mais
-
-6. Estimativa do valor da contratação, com preços unitários referenciais,
-   memórias de cálculo e documentos de suporte.
-   - Valor estimado: R$ 1.000.000,00
-
-<span class="co">[…] itens 7 a 13 omitidos nesta página</span></pre>
-          </div>
-          <p class="legenda">Trecho da saída real do comando <code>gerar etp</code>. O que a ferramenta não tem como saber aparece como <span class="lacuna">[PREENCHER]</span>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bloco borda" id="limites">
-    <div class="int duas">
       <div>
-        <p class="rot">Limites</p>
-        <h2>O que a versão 0.1.0 não faz.</h2>
-        <p class="lead">A ferramenta é pequena de propósito. Ela organiza a estrutura e repete os dados sem divergência; o conteúdo de mérito continua com quem assina.</p>
+        <div class="folhas">
+          <div class="folha folha-antes" aria-hidden="true" hidden></div>
+          <article class="folha folha-agora"><h3>Documento de Formalização da Demanda</h3><p class="origem">Vem do pedido que você escreveu.</p><p>Objeto: <mark>material de limpeza</mark>.</p><p>Quantidade: <mark>1.200 frascos</mark>.</p></article>
+        </div>
+        <p class="placar" role="status"></p>
+        <div class="comandos">
+          <button class="btn btn-pri" type="button" id="tocar">Montar o processo</button>
+          <button class="btn" type="button" id="seguinte">Próximo documento</button>
+        </div>
+        <p class="nota">Exemplo fictício e resumido, montado só para esta página. Na ferramenta, cada minuta tem todas as seções, e o objeto é um entre vários itens.</p>
       </div>
-      <ul class="lista">
-        <li><strong>Não redige o mérito.</strong> Justificativas, quantidades, requisitos e cláusulas específicas saem como <span class="lacuna">[PREENCHER]</span>.</li>
-        <li><strong>Não pesquisa jurisprudência.</strong> Os pontos de conferência vêm de um catálogo fixo no código, com 14 itens ao todo, e não de consulta a decisões de tribunal.</li>
-        <li><strong>Não distingue por estado.</strong> A classificação é por esfera (municipal, estadual ou federal), feita por palavras no nome do órgão.</li>
-        <li><strong>Não valida os dados.</strong> Valor, prazo e modalidade entram como texto e saem como vieram.</li>
-        <li><strong>Não substitui a análise jurídica.</strong> Toda saída é rascunho e precisa de revisão do órgão.</li>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="pontos">
+  <div class="int">
+    <h2>Os quatro pontos em que o processo costuma travar</h2>
+    <p class="lead">Nestes quatro, a ferramenta pergunta antes. Se a resposta não vier, ela não inventa: mostra a pendência e em qual documento está.</p>
+    <div class="travas">
+      <article class="trava">
+        <div><div class="cancela" data-rola aria-hidden="true"></div><h3>O objeto não está no plano de contratações anual</h3></div>
+        <dl><dt>Onde trava</dt><dd>A demanda é real, mas ninguém a previu. O processo para, ou segue sem explicação e vira questionamento.</dd><dt>O que a ferramenta faz</dt><dd>Pergunta se o objeto está previsto. Se não estiver, pede a justificativa e o regulamento do órgão que permite alterar o plano, leva os dois para o DFD e o ETP e inclui o ponto no mapa de riscos. Sem isso, a pendência fica aberta.</dd><dt>Na lei</dt><dd class="lei">Lei 14.133/2021, art. 12, VII e § 1º, e art. 18, caput e § 1º, II.</dd></dl>
+      </article>
+      <article class="trava">
+        <div><div class="cancela" data-rola aria-hidden="true"></div><h3>A quantidade aparece sem a conta</h3></div>
+        <dl><dt>Onde trava</dt><dd>O estudo diz quantos itens comprar, mas não de onde saiu o número. É das primeiras perguntas de quem revisa.</dd><dt>O que a ferramenta faz</dt><dd>Cada item pede a memória de cálculo: consumo anterior, período, método e margem. A conta acompanha a quantidade no ETP e no TR. Item sem memória sai marcado como pendência que impede seguir.</dd><dt>Na lei</dt><dd class="lei">Lei 14.133/2021, art. 18, § 1º, IV.</dd></dl>
+      </article>
+      <article class="trava">
+        <div><div class="cancela" data-rola aria-hidden="true"></div><h3>O limite geográfico e as exigências ficam sem motivo</h3></div>
+        <dl><dt>Onde trava</dt><dd>“Oficina a até 30 km” pode ser necessário ou pode afastar concorrente à toa. A diferença está na justificativa.</dd><dt>O que a ferramenta faz</dt><dd>Toda restrição pede uma justificativa ligada à execução do objeto, nunca à sede do licitante. Cada exigência específica pede também o dispositivo que a sustenta, e as duas coisas aparecem no TR e no edital.</dd><dt>Na lei</dt><dd class="lei">Lei 14.133/2021, art. 9º, I, e art. 18, IX.</dd></dl>
+      </article>
+      <article class="trava">
+        <div><div class="cancela" data-rola aria-hidden="true"></div><h3>A preferência local entra sem estudo</h3></div>
+        <dl><dt>Onde trava</dt><dd>Dar prioridade a pequenas empresas da região é possível, mas não basta escrever isso no edital.</dd><dt>O que a ferramenta faz</dt><dd>Pede a norma do próprio ente e a lista de ME e EPP sediadas local ou regionalmente. Conta as empresas sem repetir. Com menos de três, avisa que o benefício não se aplica. O estudo segue junto do ETP, e a equipe confirma se as empresas são de fato competitivas.</dd><dt>Na lei</dt><dd class="lei">LC 123/2006, arts. 47, 48, § 3º, e 49, II e III.</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao noite" id="tribunais">
+  <div class="int pais">
+    <div>
+      <h2>Vale para qualquer Tribunal de Contas do país</h2>
+      <p class="lead">A Lei 14.133/2021 é nacional: a base do processo é a mesma no município, no estado e na União. O que muda é o regulamento de cada ente, e esse quem informa é o órgão. A ferramenta mostra onde ele entra e deixa a pendência aberta enquanto não for indicado.</p>
+    </div>
+    <div>
+      <ul class="citacoes">
+        <li><strong>Citação já lida na fonte oficial</strong><p>Entra no texto, com a data da conferência no relatório.</p><span class="selo">conferida</span></li>
+        <li><strong>Citação que ainda não foi lida</strong><p>Sai marcada dentro da própria minuta, à vista de quem revisa.</p><span class="selo selo-falta">a conferir</span></li>
+        <li><strong>Regulamento do órgão</strong><p>É informado pela equipe, que confere a norma local.</p><span class="selo selo-falta">o órgão informa</span></li>
       </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="bloco escuro fundador" id="fundador" aria-labelledby="quem">
-    <div class="int fundador-grade">
-      <p class="rot" id="quem">Quem está por trás</p>
-      <div class="fundador-numeros">
-        <svg class="gravura-retrato" aria-hidden="true" focusable="false" viewBox="-330 -330 660 660" fill="none" stroke="currentColor">
-          <g transform="translate(0 0) rotate(0)">
-            <circle r="302" stroke-dasharray="2 7"/>
-            <circle r="285"/>
-            <use href="#gravura"/><use href="#gravura" transform="rotate(45)"/>
-            <use href="#gravura" transform="rotate(90)"/><use href="#gravura" transform="rotate(135)"/>
-          </g>
-        </svg>
-        <figure class="fundador-foto">
-          <img src="assets/img/fundador-400.webp" srcset="assets/img/fundador-400.webp 400w, assets/img/fundador-800.webp 800w" sizes="(max-width: 760px) min(78vw, 390px), min(31vw, 390px)" alt="Leandro Santos, fundador da LS AGI Brasil, de terno azul-marinho e braços cruzados em um escritório" width="400" height="600" loading="lazy" decoding="async">
-        </figure>
-        <div class="fundador-numero">
-          <strong>R$ 69,1 mi</strong>
-          <span>de relevância na área pública, em 39 processos licitatórios do acervo</span>
-        </div>
-        <div class="fundador-numero">
-          <strong>R$ 72,6 mi</strong>
-          <span>em arremates na área privada, em 54 contratos</span>
-        </div>
-        <p class="fundador-fonte">Valores levantados pelo fundador. O detalhamento é apresentado em reunião.</p>
-      </div>
-      <div class="fundador-texto">
-        <h2>Feito por quem vive licitação dos dois lados</h2>
-        <p>A LS AGI Brasil foi fundada por Leandro Santos, especialista em contratação pública, com nove anos de atuação na área. Ele conduziu e instruiu processos licitatórios de grande porte do lado da administração e acompanha empresas na disputa e na execução de contratos. Os produtos nascem dessa prática: cada função responde a um problema que apareceu em processo real.</p>
-        <dl class="fundador-trajetoria">
+<section class="secao" id="limites">
+  <div class="int">
+    <h2>O que ela não faz por você</h2>
+    <ul class="limites">
+      <li><strong>Não decide.</strong>A escolha da solução, das exigências e da modalidade é da equipe. A ferramenta sugere e aponta o que conferir.</li>
+      <li><strong>Não fecha o preço.</strong>Ela prepara o plano da pesquisa de preços. A consulta às fontes e o valor estimado são trabalho do órgão.</li>
+      <li><strong>Não completa o que não sabe.</strong>Dado que não veio no pedido fica marcado para preencher. Quando a redação por inteligência artificial está ligada, o texto do ETP e do TR também precisa de revisão.</li>
+      <li><strong>Não confere a norma local.</strong>Decretos e regulamentos do ente são verificados pela equipe.</li>
+      <li><strong>Não substitui o parecer jurídico.</strong>Toda saída é minuta, sem valor antes da revisão e da assinatura do responsável.</li>
+      <li><strong>Ainda não está pronta.</strong>O módulo está em desenvolvimento e pode mudar. Hoje é mostrado em demonstração.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="secao suite" id="ciclogov">
+  <div class="int">
+    <h2>O começo do ciclo, dentro do CicloGov</h2>
+    <p class="lead">O CicloGov acompanha a contratação do planejamento à fiscalização do contrato. O CicloGov Documentos cuida da primeira parte: transformar o pedido nas minutas que abrem o processo.</p>
+    <a class="btn btn-pri" href="https://leandro2025-oficial.github.io/fiscalize/">Conhecer o CicloGov</a>
+  </div>
+</section>
+
+<section class="secao noite" id="fundador">
+  <div class="int autor-grade">
+    <figure class="autor-foto" data-rola><img src="assets/img/fundador-400.webp" srcset="assets/img/fundador-400.webp 400w, assets/img/fundador-800.webp 800w" sizes="(min-width: 960px) 40vw, 100vw" alt="Leandro Santos, fundador da LS AGI Brasil, de terno azul-marinho e braços cruzados em um escritório" width="400" height="600" loading="lazy" decoding="async"></figure>
+    <div class="autor-texto">
+      <h2>Feito por quem já esteve dos dois lados da licitação</h2>
+      <p class="lados">No órgão que compra e na empresa que vende.</p>
+      <p class="lead">A LS AGI Brasil foi fundada por Leandro Santos, especialista em contratação pública, com nove anos de atuação na área. Ele conduziu e instruiu processos licitatórios de grande porte do lado da administração e acompanha empresas na disputa e na execução de contratos. Os produtos nascem dessa prática: cada função responde a um problema que apareceu em processo real.</p>
+      <ul class="autor-numeros">
+        <li><strong>R$ 69,1 mi</strong><span>de relevância na área pública, em 39 processos licitatórios do acervo</span></li>
+        <li><strong>R$ 72,6 mi</strong><span>em arremates na área privada, em 54 contratos</span></li>
+      </ul>
+      <p class="nota">Valores levantados pelo fundador. O detalhamento é apresentado em reunião.</p>
+    </div>
+    <dl class="trajetoria">
           <div>
             <dt>Na administração pública</dt>
             <dd>Funções de pregoeiro, agente de contratação, presidente de comissão de licitação e coordenador de compras e cotações. Contratações e suprimento na esfera federal, em unidade militar de suprimento, e depois em prefeituras e consórcios intermunicipais, com certames consorciados de grande porte, como gestão de frota e usina de asfalto. Elaboração de estudos técnicos preliminares, termos de referência e editais.</dd>
@@ -330,61 +208,38 @@ Base legal: Art. 6º, XX, e Art. 18, caput e §§1º e 2º, da Lei nº 14.133/20
           </div>
           <div>
             <dt>O que construiu</dt>
-            <dd>O <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/ls-licitante.html">LS Licitante</a>, em produção com acesso por convite; o <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/ciclogov.html">CicloGov</a>, pronto para piloto; e as ferramentas públicas <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/licitacao-14133.html">licitacao-14133</a> e <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/jurisbusca.html">JurisBusca</a>.</dd>
+            <dd>O <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/ls-licitante.html">LS Licitante</a>, em produção com acesso por convite; o <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/ciclogov.html">CicloGov</a>, pronto para piloto; e o <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/licitacao-14133.html">CicloGov Documentos</a>, em desenvolvimento; e a ferramenta <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/jurisbusca.html">JurisBusca</a>.</dd>
           </div>
         </dl>
-        <p class="links-fundador">
-          <a href="https://leandro2025-oficial.github.io/Site-Empresas/" rel="noopener">Assessoria para empresas licitantes</a>
-          <a href="https://leandro2025-oficial.github.io/leandrosantoslicitacoes/" rel="noopener">Portfólio para órgãos públicos</a>
-        </p>
-      </div>
-    </div>
-  </section>
+    <p class="autor-links">
+      <a href="https://leandro2025-oficial.github.io/Site-Empresas/" rel="noopener">Assessoria para empresas licitantes</a>
+      <a href="https://leandro2025-oficial.github.io/leandrosantoslicitacoes/" rel="noopener">Portfólio para órgãos públicos</a>
+    </p>
+  </div>
+</section>
 
-  <section class="bloco borda en" id="english" lang="en">
-    <div class="int duas">
-      <div>
-        <p class="rot">In English</p>
-        <h2>Brazilian public procurement documents from a single JSON file.</h2>
-      </div>
-      <div>
-        <p><code>licitacao-14133</code> is a Python command-line tool. From a small JSON input it drafts the structure of nine procurement documents under Brazil’s Law 14.133/2021: demand formalization document (DFD), preliminary technical study (ETP), terms of reference (TR), tender notice, contract and price-registration drafts, opinion suggestion, challenge reply and appeal analysis.</p>
-        <p>It also classifies the contracting body as municipal, state or federal and prints a fixed checklist of review points for that tier, each with its legal provision. It does not search case law and does not tell states apart. Output is a Markdown working draft with <span class="lacuna">[PREENCHER]</span> (“fill in”) markers; it is not legal advice and must be reviewed by the responsible team.</p>
-      </div>
-    </div>
-  </section>
+<section class="secao en" id="english" lang="en">
+  <div class="int">
+    <h2>You write the request. The procurement file comes out drafted.</h2>
+    <p class="lead">CicloGov Documentos is the CicloGov module that helps Brazilian public bodies prepare a procurement. A civil servant describes the need in plain language and answers a few short questions. The module drafts the linked documents required under Law 14.133/2021: demand form, preliminary study, price research plan, risk map, terms of reference, tender notice, annexes and contract. Each draft reuses the data from the one before it and states where that data came from.</p>
+    <p class="lead">Missing information is flagged, never made up. Every output is a Word draft for the team to review and sign. The module is under development and shown by demonstration.</p>
+  </div>
+</section>
 
-  <section class="bloco borda final" id="contato">
-    <div class="int caixa">
-      <div>
-        <p class="rot">Contato</p>
-        <h2>Dúvidas, sugestões ou um modelo do seu órgão para incluir?</h2>
-        <p class="lead">Escreva para a LS AGI Brasil. O licitacao-14133 faz parte de uma linha de produtos para compras públicas.</p>
-        <ul class="familia">
-          <li><a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/">LS AGI Brasil</a><span>Site institucional e os demais produtos.</span></li>
-          <li><a href="https://leandro2025-oficial.github.io/fiscalize/">CicloGov</a><span>Suíte para o órgão público: planejamento, contratos e fiscalização.</span></li>
-          <li><a href="https://leandro2025-oficial.github.io/ls-busca/">LS Licitante</a><span>Produto comercial para empresas que vendem ao governo. Acesso por convite.</span></li>
-        </ul>
-      </div>
-      <div class="acoes">
-        <a class="btn btn-pri" href="mailto:lslicitacoes22@gmail.com?subject=licitacao-14133"><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Enviar e-mail</a>
-        <a class="btn btn-sec" href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/licitacao-14133.html">Página do produto</a>
-      </div>
-    </div>
-  </section>
+<section class="secao noite final" id="contato">
+  <div class="int">
+    <h2>Traga um pedido do seu órgão</h2>
+    <p class="lead">Mostramos o caminho até as minutas em uma conversa curta, com um caso fictício ou parecido com o seu.</p>
+    <a class="email" href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20CicloGov%20Documentos">lslicitacoes22@gmail.com</a>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="int">
-    <span>licitacao-14133, da <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/">LS AGI Brasil</a>. <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/licitacao-14133.html">Página do produto</a></span>
-    <span>Contato: <a href="mailto:lslicitacoes22@gmail.com?subject=licitacao-14133">lslicitacoes22@gmail.com</a></span>
-    <p class="ressalva">Os documentos gerados são rascunhos de apoio e não constituem parecer ou orientação jurídica. A adequação de cada peça à legislação e ao caso concreto é responsabilidade de quem a assina.</p>
+    <p>CicloGov Documentos (antes licitacao-14133), da <a href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/">LS AGI Brasil</a>.</p>
+    <p>As minutas são apoio ao trabalho da equipe e não constituem parecer ou orientação jurídica. Os exemplos desta página são fictícios.</p>
   </div>
 </footer>
-
-<div id="vivo" class="pular" role="status" aria-live="polite"></div>
-<script src="site/vendor/gsap.min.js" defer></script>
-<script src="site/vendor/ScrollTrigger.min.js" defer></script>
-<script src="site/vitrine.js" defer></script>
 </body>
 </html>

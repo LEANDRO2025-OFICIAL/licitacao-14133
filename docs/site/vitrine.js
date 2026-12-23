@@ -1,159 +1,124 @@
-/*
- * licitacao-14133: movimento da página de apresentação.
- * Depende de GSAP e ScrollTrigger (site/vendor). Sem JS, ou com prefers-reduced-motion,
- * a página é estática e completa: estados iniciais ocultos só existem sob html.mov.
- */
+/* Demonstração da esteira: três pedidos fictícios e o dado que passa de um documento para o outro. */
 (function () {
   'use strict';
+  var d = document, raiz = d.getElementById('mesa');
+  var calma = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const d = document;
-  const h = d.documentElement;
+  // No texto, {chave} é um dado que veio do pedido e segue marcado em cada documento.
+  var PEDIDOS = {
+    limpeza: {
+      objeto: 'material de limpeza', qtd: '1.200 frascos', prazo: '10 dias', local: '12 escolas', ata: true,
+      necessidade: 'Manter as escolas limpas durante o ano letivo.',
+      plano: 'Previsto no plano anual, item 14.',
+      memoria: 'Conta: 1.000 frascos usados no ano anterior, mais 20% pelas novas turmas.',
+      exigencia: 'Sem limite geográfico e sem exigência fora do comum.',
+      risco: 'Entrega fora da especificação. Resposta: recusar o lote e pedir a troca.', faltas: {}
+    },
+    ar: {
+      objeto: 'manutenção de ar-condicionado', qtd: '48 aparelhos', prazo: '24 horas', local: '9 postos de saúde', ata: false,
+      necessidade: 'Evitar que as salas de atendimento parem no verão.',
+      plano: 'Fora do plano anual. Justificativa: o contrato anterior terminou antes do previsto.',
+      memoria: 'Conta: levantamento feito aparelho por aparelho, em cada posto.',
+      exigencia: 'Técnico no posto em até 24 horas, porque a sala não atende com o aparelho parado.',
+      risco: 'Contratação fora do plano anual. Resposta: aprovar a justificativa e alterar o plano antes de publicar.',
+      faltas: { dfd: 'Indicar o regulamento do órgão que permite alterar o plano anual.', etp: 'Indicar o regulamento do órgão que permite alterar o plano anual.' }
+    },
+    uniforme: {
+      objeto: 'uniformes escolares', qtd: '1.600 conjuntos', prazo: '45 dias', local: 'almoxarifado da educação', ata: false,
+      necessidade: 'Entregar uniforme aos alunos antes do início das aulas.',
+      plano: 'Previsto no plano anual, item 31.',
+      memoria: '',
+      exigencia: 'Prioridade regional pedida, com duas pequenas empresas da região no estudo.',
+      risco: 'Benefício regional sem o mínimo de fornecedores. Resposta: retirar o benefício ou completar o estudo.',
+      faltas: { etp: 'Juntar a conta que levou a 1.600 conjuntos. E completar o estudo de fornecedores: há duas ME/EPP, o mínimo é três.', tr: 'Quantidade ainda sem memória de cálculo.', edital: 'Benefício regional não se aplica com duas empresas.' }
+    }
+  };
+  var DOCS = [
+    ['dfd', 'Documento de Formalização da Demanda', 'Vem do pedido que você escreveu.', ['Objeto: {objeto}.', 'Quantidade: {qtd}.', '=necessidade', '=plano']],
+    ['etp', 'Estudo Técnico Preliminar', 'Vem do DFD e das respostas do pedido.', ['Objeto: {objeto}, para {local}.', 'Quantidade estimada: {qtd}.', '=memoria', '=exigencia']],
+    ['precos', 'Plano da pesquisa de preços', 'Objeto e itens vêm do DFD e do ETP.', ['Pesquisar {objeto}, na quantidade de {qtd}.', 'A equipe consulta as fontes, registra as datas e fecha o valor.']],
+    ['riscos', 'Mapa de riscos', 'Objeto vem do DFD. Riscos específicos vêm das pendências do ETP.', ['Riscos da contratação de {objeto}.', '=risco']],
+    ['tr', 'Termo de Referência', 'Conteúdo herdado do ETP.', ['Objeto: {objeto}, {qtd}.', 'Local de entrega ou execução: {local}.', 'Prazo: {prazo}.', '=exigencia']],
+    ['edital', 'Edital', 'Condições vêm do TR, que entra inteiro como Anexo I.', ['Licitação para {objeto}.', 'Local: {local}. Prazo: {prazo}.', 'Datas e número da licitação ficam para o órgão preencher.']],
+    ['proposta', 'Modelo de proposta', 'Objeto, itens e prazo vêm do TR.', ['O licitante oferta {objeto}, {qtd}.', 'Prazo: {prazo}.', 'Marca e preço em branco, para o licitante.']],
+    ['declaracoes', 'Modelos de declarações', 'Objeto vem do TR e do edital.', ['Declarações do licitante para a contratação de {objeto}.', 'Razão social, data e assinatura em branco.']],
+    ['ata', 'Ata de registro de preços', 'Objeto, itens e condições vêm do TR e do edital.', ['Registro de preços de {objeto}, {qtd}.', 'Entrega em {local}, prazo de {prazo}.', 'Fornecedor e preço entram depois da licitação.']],
+    ['contrato', 'Minuta de contrato', 'Objeto e medição vêm do TR. O valor virá da proposta vencedora.', ['Contratação de {objeto}.', 'Local: {local}. Prazo: {prazo}.', 'Contratada e valor entram depois da licitação.']]
+  ];
 
-  function $(sel, ctx) { return (ctx || d).querySelector(sel); }
-  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || d).querySelectorAll(sel)); }
+  var antes = raiz.querySelector('.folha-antes'), agora = raiz.querySelector('.folha-agora'), placar = raiz.querySelector('.placar');
+  var toca = d.getElementById('tocar'), segue = d.getElementById('seguinte');
+  var botoes = Array.from(raiz.querySelectorAll('.etapas button')), escolhas = Array.from(d.querySelectorAll('.pedido'));
+  var chave = 'limpeza', lista = [], passo = 0, relogio = 0;
 
-  /* ---------- Cabeçalho e seção atual (não é animação, vale sempre) ---------- */
-  function iniciarBarra() {
-    var links = $$('#topo nav a.lk[href^="#"]');
-    var secoes = [];
-    $$('main > section[id]').forEach(function (el) {
-      var link = links.filter(function (a) { return a.getAttribute('href') === '#' + el.id; })[0];
-      if (link) secoes.push({ el: el, link: link });
-    });
-    var agendado = false;
-    function atualizar() {
-      agendado = false;
-      var linha = window.innerHeight * 0.35;
-      var atual = null;
-      secoes.forEach(function (s) {
-        var r = s.el.getBoundingClientRect();
-        if (r.top <= linha && r.bottom > linha) atual = s.link;
+  function no(tag, texto, classe) { var e = d.createElement(tag); if (texto) e.textContent = texto; if (classe) e.className = classe; return e; }
+  function escrever(folha, doc, p) {
+    var itens = [no('h3', doc[1]), no('p', doc[2], 'origem')];
+    doc[3].forEach(function (linha) {
+      var texto = linha[0] === '=' ? p[linha.slice(1)] : linha, el = no('p');
+      if (!texto) return;
+      texto.split(/(\{\w+\})/).forEach(function (t) {
+        var c = /^\{(\w+)\}$/.exec(t); if (!c) { el.append(t); return; }
+        var m = no('mark', p[c[1]]); m.dataset.dado = c[1]; el.append(m);
       });
-      links.forEach(function (a) {
-        if (a === atual) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
+      itens.push(el);
+    });
+    if (p.faltas[doc[0]]) { var f = no('p', '', 'pendente'); f.append(no('strong', 'Pendência'), p.faltas[doc[0]]); itens.push(f); }
+    folha.replaceChildren.apply(folha, itens);
+  }
+
+  function mostrar(n) {
+    var p = PEDIDOS[chave], anda = n > 0 && n === passo + 1 && !calma.matches, de = {};
+    if (anda) agora.querySelectorAll('mark').forEach(function (m) { de[m.dataset.dado] = m.getBoundingClientRect(); });
+    passo = n;
+    antes.hidden = !n; if (n) escrever(antes, lista[n - 1], p);
+    escrever(agora, lista[n], p);
+    if (anda) {
+      if (antes.offsetParent) antes.querySelectorAll('mark').forEach(function (m) { de[m.dataset.dado] = m.getBoundingClientRect(); });
+      agora.animate([{ opacity: .2, transform: 'translateX(70px) rotate(1.6deg)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.16,.8,.24,1)' });
+      agora.querySelectorAll('mark').forEach(function (m, i) {
+        var a = de[m.dataset.dado], b = m.getBoundingClientRect(); if (!a) return;
+        m.animate([{ transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(1.12)' }, { transform: 'none' }], { duration: 950, delay: i * 110, fill: 'backwards', easing: 'cubic-bezier(.5,0,.15,1)' });
       });
     }
-    function pedir() { if (!agendado) { agendado = true; window.requestAnimationFrame(atualizar); } }
-    window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', pedir);
-    atualizar();
+    botoes.forEach(function (b) {
+      var i = lista.findIndex(function (x) { return x[0] === b.dataset.doc; });
+      b.parentNode.hidden = i < 0;
+      b.className = i <= n ? (p.faltas[b.dataset.doc] ? 'feita falta' : 'feita') : '';
+      if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    var fim = n === lista.length - 1, k = lista.slice(0, n + 1).filter(function (x) { return p.faltas[x[0]]; }).length;
+    segue.disabled = fim;
+    var texto = fim ? lista.length + ' minutas montadas. ' : 'Documento ' + (n + 1) + ' de ' + lista.length + '. ';
+    placar.textContent = texto + (k ? (k === 1 ? '1 documento com pendência' : k + ' documentos com pendência') + ' para a equipe resolver.' : fim ? 'A equipe revisa e o responsável assina.' : '');
+    if (fim) parar();
+  }
+  function parar() { clearInterval(relogio); relogio = 0; toca.textContent = passo === lista.length - 1 ? 'Montar de novo' : 'Montar o processo'; }
+  function tocar() {
+    if (relogio) { parar(); return; }
+    if (passo === lista.length - 1) mostrar(0);
+    toca.textContent = 'Pausar';
+    relogio = setInterval(function () { mostrar(passo + 1); }, 2600);
+  }
+  function escolher(k) {
+    chave = k; lista = DOCS.filter(function (x) { return x[0] !== 'ata' || PEDIDOS[k].ata; });
+    escolhas.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pedido === k)); });
+    mostrar(0); parar();
   }
 
-  /* ---------- Copiar comandos (vale sempre) ---------- */
-  function iniciarCopia() {
-    function copiar(texto) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(texto);
-      }
-      return new Promise(function (ok, falha) {
-        var t = document.createElement('textarea');
-        t.value = texto;
-        t.setAttribute('readonly', '');
-        t.className = 'oculto-copia';
-        document.body.appendChild(t);
-        t.select();
-        var feito = false;
-        try { feito = document.execCommand('copy'); } catch (e) { feito = false; }
-        document.body.removeChild(t);
-        if (feito) { ok(); } else { falha(new Error('copy')); }
-      });
-    }
-    var vivo = document.getElementById('vivo');
-    document.querySelectorAll('.copiar').forEach(function (botao) {
-      var original = botao.textContent;
-      var en = botao.lang === 'en';
-      botao.addEventListener('click', function () {
-        var alvo = document.getElementById(botao.getAttribute('data-alvo'));
-        if (!alvo) { return; }
-        var texto = alvo.getAttribute('data-copia') || alvo.textContent;
-        copiar(texto).then(function () {
-          botao.textContent = en ? 'Copied' : 'Copiado';
-          if (vivo) { vivo.textContent = en ? 'Command copied.' : 'Comando copiado.'; }
-        }, function () {
-          botao.textContent = en ? 'Select and copy' : 'Selecione e copie';
-        }).then(function () {
-          setTimeout(function () { botao.textContent = original; if (vivo) { vivo.textContent = ''; } }, 2000);
-        });
-      });
+  escolhas.forEach(function (b) { b.addEventListener('click', function () { escolher(b.dataset.pedido); if (!calma.matches) tocar(); }); });
+  botoes.forEach(function (b) { b.addEventListener('click', function () { mostrar(lista.findIndex(function (x) { return x[0] === b.dataset.doc; })); parar(); }); });
+  toca.addEventListener('click', tocar);
+  segue.addEventListener('click', function () { mostrar(passo + 1); parar(); });
+  escolher('limpeza');
+
+  // Seção atual no cabeçalho.
+  var links = Array.from(d.querySelectorAll('nav .lk'));
+  var olho = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var a = links.find(function (l) { return l.hash === '#' + e.target.id; });
+      if (e.isIntersecting) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
-  }
-
-  // As folhas se alinham em sequência. O carimbo continua legível no leque estático.
-  function empilhar(fixo) {
-    const pilha = $('.pilha');
-    const [demanda, referencia, minuta] = $$('.via', pilha);
-    gsap.timeline({
-      defaults: { duration: .55, ease: 'power2.inOut' },
-      scrollTrigger: {
-        trigger: fixo ? $('.docs') : pilha,
-        start: fixo ? 'top 25%' : 'top 85%',
-        end: fixo ? '75% 65%' : 'center 42%',
-        scrub: .3
-      }
-    })
-      .to(demanda, { attr: { transform: 'translate(22 -14) rotate(3 294 259)' } }, 0)
-      .to(referencia, { attr: { transform: 'translate(11 -7) rotate(1.5 294 259)' } }, .16)
-      .to(minuta, { attr: { transform: 'translate(0 0) rotate(0 294 259)' } }, .32)
-      .to($('.carimbo', pilha), {
-        attr: { transform: 'translate(294 378) scale(1.18) translate(-294 -378)' },
-        duration: .14, ease: 'power1.out', repeat: 1, yoyo: true
-      }, .78);
-  }
-
-  // As animações só mudam classes e atributos SVG, sem estilos inline.
-  function iniciarMovimento() {
-    if (!window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const midia = gsap.matchMedia();
-
-    midia.add('(prefers-reduced-motion: no-preference)', function () {
-      h.classList.add('mov');
-      gsap.fromTo($('.gravura-retrato g'),
-        { attr: { transform: 'translate(0 -24) rotate(-6)' } },
-        { attr: { transform: 'translate(0 24) rotate(6)' }, ease: 'none',
-          scrollTrigger: { trigger: '#fundador', start: 'top bottom', end: 'bottom top', scrub: true }
-        });
-
-      const trechos = $$('.tres > div, .docs li, .niveis > div, .fundador-numero, .fundador-trajetoria > div');
-      trechos.forEach(el => {
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 96%',
-          once: true,
-          onEnter: () => el.classList.add('revelado')
-        });
-      });
-
-      return () => {
-        h.classList.remove('mov');
-        trechos.forEach(el => el.classList.remove('revelado'));
-      };
-    });
-
-    midia.add({
-      movimento: '(prefers-reduced-motion: no-preference)',
-      fixo: '(min-width: 761px) and (min-height: 701px)'
-    }, ({ conditions }) => {
-      if (conditions.movimento) empilhar(conditions.fixo);
-    });
-    // Quando há duas colunas, seguir o mesmo valor da entrada até a saída.
-    midia.add('(min-width: 991px) and (prefers-reduced-motion: no-preference)', function () {
-      $$('.entrada:last-child [data-campo]').forEach(function (destino, indice) {
-        const origem = $(`#json-exemplo [data-campo="${destino.dataset.campo}"]`);
-        ScrollTrigger.create({
-          trigger: $('#amostra-grade'),
-          start: 'top ' + (66 - indice * 6) + '%',
-          end: 'bottom top',
-          toggleClass: { targets: [origem, destino], className: 'marcado' }
-        });
-      });
-      return () => $$('.marcado').forEach(el => el.classList.remove('marcado'));
-    });
-    d.fonts.ready.then(() => ScrollTrigger.refresh());
-  }
-
-  iniciarBarra();
-  iniciarCopia();
-  iniciarMovimento();
+  }, { rootMargin: '-40% 0px -59% 0px' });
+  links.forEach(function (l) { olho.observe(d.querySelector(l.hash)); });
 })();

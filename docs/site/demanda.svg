@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 390">
-  <path fill="#163451" d="M280 57h25q8 0 8 8v61q0 8-8 8h-25"/>
-  <text transform="translate(295 95) rotate(90)" text-anchor="middle" font-family="serif" font-size="15" fill="white" font-weight="bold" letter-spacing="1">DFD</text>
-  <rect x=".5" y=".5" width="287" height="389" rx="3" fill="#faf7ef" stroke="#c6bca8"/>
-  <path stroke="#c6bca8" fill="none" d="M10 10H278V380H10Z"/>
-  <path stroke="#b4b4b1" stroke-width="2" d="M30 54h228M30 66h228M30 78h200M30 140h228M30 152h219M30 164h228M30 176h210M30 188h228M30 200h228M30 212h222M30 224h210M30 236h228M30 248h228M30 260h219M30 272h228M30 284h228M30 296h213"/>
-</svg>
