@@ -106,44 +106,9 @@
     if (!window.gsap || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
     const midia = gsap.matchMedia();
-    let primeiraVisita = true;
 
     midia.add('(prefers-reduced-motion: no-preference)', function () {
       h.classList.add('mov');
-      const fluxo = $('.fluxo');
-      const [dfd, tr, etp] = $$('.via', fluxo);
-      const pulso = $('.pulso', fluxo);
-
-      // Na chegada, as três vias se abrem em leque. A rolagem atua nos grupos
-      // externos para permitir avançar ou voltar ainda durante a abertura.
-      if (primeiraVisita && window.scrollY === 0 && !location.hash) {
-        primeiraVisita = false;
-        gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.05 } })
-          .from($('.editor', fluxo), { attr: { x: 54, y: 84 } }, 0)
-          .from(dfd, { attr: { x: 254, y: 144, transform: 'rotate(-4 487 302)' } }, .12)
-          .from(tr, { attr: { x: 251, y: 148, transform: 'rotate(-4 466 329)' } }, .22)
-          .from(etp, { attr: { transform: 'translate(-66 -8)' } }, .32);
-      }
-
-      // O pulso sai do JSON, atravessa as trilhas e chega às folhas.
-      gsap.timeline({
-        defaults: { ease: 'power1.inOut' },
-        scrollTrigger: {
-          trigger: fluxo,
-          start: 'clamp(top 32%)',
-          end: '60% top',
-          scrub: .32
-        }
-      })
-        .fromTo(pulso, { attr: { 'stroke-dashoffset': 10 } },
-          { attr: { 'stroke-dashoffset': -385 }, ease: 'none', duration: 1 }, 0)
-        .to($('.origem', fluxo), { attr: { transform: 'rotate(0 230 215)' }, duration: .58 }, 0)
-        .to($('.vias', fluxo), { attr: { transform: 'translate(-16 14)' }, duration: .65 }, .16)
-        .to($('.folha', fluxo), {
-          attr: { transform: 'translate(-76 0) rotate(-6 441 355)' },
-          duration: .62
-        }, .38);
-
       gsap.fromTo($('.gravura-retrato g'),
         { attr: { transform: 'translate(0 -24) rotate(-6)' } },
         { attr: { transform: 'translate(0 24) rotate(6)' }, ease: 'none',

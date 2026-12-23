@@ -13,6 +13,10 @@
 <meta name="theme-color" content="#0d1b2e">
 <link rel="icon" href="site/icone.svg">
 <link rel="stylesheet" href="site/vitrine.css">
+<link rel="stylesheet" href="site/abertura.css">
+<script src="site/cena3d.js" defer></script>
+<script src="site/cena-tema.js" defer></script>
+<script src="site/abertura.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -34,77 +38,28 @@
 </header>
 
 <main id="conteudo">
-  <section class="hero">
-    <div class="int capa">
-      <div class="abertura">
-        <p class="rot">Ferramenta para quem redige o processo licitatório no órgão público</p>
-        <h1>Os documentos do processo licitatório, a partir de um JSON.</h1>
-        <p class="lead">Informe órgão, objeto, modalidade, valor e prazo uma única vez. O <code>licitacao-14133</code> monta a estrutura de nove documentos, do DFD à análise de recurso, e lista pontos de conferência conforme a esfera do órgão (municipal, estadual ou federal). O resultado é um esqueleto para a equipe preencher e revisar.</p>
-        <div class="acoes">
-          <a class="btn btn-pri" href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20licitacao-14133"><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Pedir demonstração</a>
-          <a class="btn btn-sec" href="https://leandro2025-oficial.github.io/LS-AGI-BRASIL/produtos/licitacao-14133.html">Página do produto</a>
-        </div>
-      </div>
-      <svg class="fluxo" aria-hidden="true" focusable="false" viewBox="0 0 700 600" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="pontos" width="19" height="19" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1.1" fill="#a58a51"/>
-          </pattern>
-          <radialGradient id="vinheta">
-            <stop offset=".52" stop-color="white"/>
-            <stop offset="1" stop-color="black"/>
-          </radialGradient>
-          <mask id="campo"><ellipse cx="350" cy="300" rx="402" ry="336" fill="url(#vinheta)"/></mask>
-          <path id="cruz" d="M-7 0H7M0-7V7" stroke="#af8c4e" stroke-width="1.2"/>
-          <path id="onda" d="M-265 0C-265-174-134-254 0-254S265-174 265 0 134 254 0 254-265 174-265 0Z"/>
-          <g id="gravura">
-            <use href="#onda"/><use href="#onda" transform="rotate(6)"/>
-            <use href="#onda" transform="rotate(12)"/><use href="#onda" transform="rotate(18)"/>
-            <use href="#onda" transform="rotate(24)"/><use href="#onda" transform="rotate(30)"/>
-          </g>
-          <g id="trilhas">
-            <path d="M82 316V390Q82 466 158 466H340"/>
-            <path d="M110 316V378Q110 438 170 438H340"/>
-            <path d="M138 316V366Q138 410 182 410H340"/>
-            <path d="M166 316V354Q166 382 194 382H340"/>
-          </g>
-          <g id="conector" stroke="#af8135" stroke-width="2" fill="#fbf8ef">
-            <circle r="5"/><circle r="2" fill="#af8135" stroke="none"/>
-          </g>
-        </defs>
-        <rect width="700" height="600" mask="url(#campo)" fill="url(#pontos)" opacity=".68"/>
-        <g transform="translate(367 300)" fill="none" stroke="#bda677">
-          <circle r="288" stroke-dasharray="2 6"/>
-          <circle r="274" stroke-width=".8"/>
-          <g stroke-width=".55" opacity=".68">
-            <use href="#gravura"/><use href="#gravura" transform="rotate(36)"/>
-            <use href="#gravura" transform="rotate(72)"/><use href="#gravura" transform="rotate(108)"/>
-            <use href="#gravura" transform="rotate(144)"/>
-          </g>
-        </g>
-        <use href="#cruz" x="30" y="46"/><use href="#cruz" x="658" y="46"/>
-        <use href="#cruz" x="30" y="544"/><use href="#cruz" x="658" y="544"/>
-        <g fill="none" stroke="#b4873f" stroke-width="1.7">
-          <use href="#trilhas"/>
-          <use class="pulso" href="#trilhas" stroke="#183854" stroke-width="3" stroke-dasharray="33 500" stroke-dashoffset="-181"/>
-        </g>
-        <use href="#conector" x="82" y="389"/><use href="#conector" x="220" y="466"/>
-        <use href="#conector" x="170" y="438"/><use href="#conector" x="257" y="410"/>
-        <use href="#conector" x="211" y="382"/>
-        <g class="origem" transform="rotate(-5 230 215)">
-          <image class="editor" href="site/dados.svg" x="24" y="64" width="396" height="284"/>
-        </g>
-        <g class="vias" transform="translate(0 0)">
-          <image class="via" href="site/demanda.svg" x="343" y="107" width="314" height="390" transform="rotate(14 487 302)"/>
-          <image class="via" href="site/referencia.svg" x="322" y="134" width="314" height="390" transform="rotate(9 466 329)"/>
-          <g class="folha" transform="translate(0 0) rotate(4 441 355)">
-            <g class="via" transform="translate(0 0)">
-              <image href="site/minuta.svg" x="297" y="160" width="288" height="390"/>
-              <image href="site/selo.svg" x="339" y="454" width="204" height="40"/>
-            </g>
-          </g>
-        </g>
-      </svg>
+<section class="palco3d" aria-label="Apresentação">
+  <div class="palco3d-fixo">
+    <canvas class="palco3d-tela" aria-hidden="true"></canvas>
+    <div class="fala fala-abre">
+      <p class="cena-publico">Ferramenta para quem redige o processo licitatório no órgão público</p>
+      <h1>Os documentos do processo licitatório, a partir de um JSON.</h1>
+      <p>Informe órgão, objeto, modalidade, valor e prazo uma única vez. O <code>licitacao-14133</code> monta a estrutura de nove documentos, do DFD à análise de recurso, e lista pontos de conferência conforme a esfera do órgão (municipal, estadual ou federal). O resultado é um esqueleto para a equipe preencher e revisar.</p>
+      <div class="cena-acoes"><a href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20licitacao-14133">Pedir demonstração</a><a href="#documentos">Ver os nove documentos</a></div>
+    </div>
+    <div class="fala">
+      <h2>Um arquivo. Nove documentos.</h2>
+      <p>Da formalização da demanda à análise de recurso, todos com o mesmo órgão, objeto, valor e prazo. Nenhuma cópia diverge da outra.</p>
+    </div>
+    <div class="fala">
+      <h2>A conferência muda com a esfera.</h2>
+      <p>Municipal, estadual ou federal: seis pontos comuns a qualquer processo e um bloco específico, cada um com o dispositivo legal que o sustenta.</p>
+      <div class="cena-acoes"><a href="mailto:lslicitacoes22@gmail.com?subject=Demonstra%C3%A7%C3%A3o%20do%20licitacao-14133">Pedir demonstração</a><a href="#tribunais">Ver os pontos de conferência</a></div>
+    </div>
+  </div>
+</section>
+  <section class="hero sobe">
+    <div class="int capa-fatos">
       <ul class="fatos">
         <li><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>Python 3.10+</li>
         <li><svg aria-hidden="true" class="icone" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10v10M3 7l9 5 9-5M7.5 4.5l9 5"/></svg>Sem dependências de execução</li>
