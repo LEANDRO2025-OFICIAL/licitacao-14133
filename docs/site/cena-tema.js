@@ -33,7 +33,7 @@
 
   // O dado que percorre a fita: marcadores que correm rentes ao papel, de documento em documento.
   for (i = 0; i < 9; i++) (function (k) {
-    objetos.push({ tipo: 'bloco', tam: [.62, .17, .05], raio: .08, cor: k % 3 ? '#1f7f70' : '#7fe3cb', atraso: 0, salto: 0, poses: quatro(function (t, e) {
+    objetos.push({ tipo: 'bloco', tam: [.62, .17, .05], raio: .08, cor: k % 3 ? '#2b62c4' : '#b2d1fb', atraso: 0, salto: 0, poses: quatro(function (t, e) {
       var f = fita(t, e).f, s = ((k / 9 * (N - 1)) + t * .32) % (N - 1), a = Math.floor(s), m = Math.max(0, Math.min(1, (s - a - .3) / .4)), p = f[a], q = f[a + 1];
       var y = [-.62, .1, -1.12][k % 3], lado = .07, h = p.h + (q.h - p.h) * m;
       var some = suave((e - .85) / .3) * Math.min(1, s * 3, (N - 1 - s) * 3);
@@ -50,12 +50,12 @@
       { o: [-2, 1.1, 9.4], a: [.1, -.1, 0], lado: .72 }, { o: [0, 3.5, 10.8], a: [0, -.1, 0], lado: .64 }
     ],
     folhas: [
-      doc('Preciso de material\nde limpeza para as\n12 escolas da rede.\nEntrega todo mês,\nem cada escola.', 'Pedido de exemplo, fictício', 'texto', { cor: '#00695d' }),
-      doc('Formalização\nda demanda', 'DFD', 'texto', { marca: '#ddf1ec' }), doc('Estudo técnico\npreliminar', 'ETP', 'texto', { marca: '#ddf1ec' }),
-      doc('Plano da pesquisa\nde preços', 'Fontes e método', 'grafico', { acento: '#00695d' }), doc('Mapa\nde riscos', 'Causa e resposta', 'tabela'),
-      doc('Termo de\nreferência', 'TR', 'tabela', { selo: 'MINUTA' }), doc('Edital', 'Com o TR no Anexo I', 'texto', { marca: '#ddf1ec', cor: '#00695d' }),
-      doc('Modelo de\nproposta', 'Anexo do edital', 'tabela', { cor: '#00695d' }), doc('Modelos de\ndeclarações', 'Anexo do edital', 'lista', { cor: '#00695d' }),
-      doc('Ata de registro\nde preços', 'Quando for o caso', 'tabela', { cor: '#00695d' }), doc('Minuta\nde contrato', 'Anexo do edital', 'texto', { selo: 'MINUTA', cor: '#00695d' })
+      doc('Preciso de material\nde limpeza para as\n12 escolas da rede.\nEntrega todo mês,\nem cada escola.', 'Pedido de exemplo, fictício', 'texto', { cor: '#114fae' }),
+      doc('Formalização\nda demanda', 'DFD', 'texto', { marca: '#e2ecf7' }), doc('Estudo técnico\npreliminar', 'ETP', 'texto', { marca: '#e2ecf7' }),
+      doc('Plano da pesquisa\nde preços', 'Fontes e método', 'grafico', { acento: '#114fae' }), doc('Mapa\nde riscos', 'Causa e resposta', 'tabela'),
+      doc('Termo de\nreferência', 'TR', 'tabela', { selo: 'MINUTA' }), doc('Edital', 'Com o TR no Anexo I', 'texto', { marca: '#e2ecf7', cor: '#114fae' }),
+      doc('Modelo de\nproposta', 'Anexo do edital', 'tabela', { cor: '#114fae' }), doc('Modelos de\ndeclarações', 'Anexo do edital', 'lista', { cor: '#114fae' }),
+      doc('Ata de registro\nde preços', 'Quando for o caso', 'tabela', { cor: '#114fae' }), doc('Minuta\nde contrato', 'Anexo do edital', 'texto', { selo: 'MINUTA', cor: '#114fae' })
     ]
   };
 })();
