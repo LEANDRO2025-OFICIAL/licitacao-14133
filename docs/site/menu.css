@@ -1,5 +1,5 @@
 /* Menu do site: o mesmo comportamento em todos os sites da LS AGI Brasil; aqui mudam só as cores. */
-:root { --menu-fundo: var(--papel); --menu-tinta: var(--tinta); --menu-linha: var(--linha); --menu-traco: var(--verde); }
+:root { --menu-fundo: var(--papel); --menu-tinta: var(--tinta); --menu-linha: var(--linha); --menu-traco: var(--azul); }
 
 .menu-botao { display: none; align-items: center; gap: 9px; font: inherit; font-size: 15px; font-weight: 500; background: none; border: 1px solid var(--menu-linha); color: var(--menu-tinta); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
 .menu-botao::before { content: ""; width: 15px; height: 9px; background: linear-gradient(currentColor, currentColor) 0 0 / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) 0 100% / 100% 1.6px no-repeat; }

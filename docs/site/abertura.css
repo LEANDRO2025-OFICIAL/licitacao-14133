@@ -1,4 +1,4 @@
-:root { --sobe: var(--fundo); --cena-fundo: #08162b; --cena-texto: #c3d0de; --cena-acento: #92e1ce; --cena-topo: 68px; --passos: 4; }
+:root { --sobe: var(--fundo); --cena-fundo: #08162b; --cena-texto: #c3d0de; --cena-acento: #b2d1fb; --cena-topo: 68px; --passos: 4; }
 
 /* Abertura em cena presa, com os textos trocando no ritmo da rolagem. Cores vêm das variáveis --cena-*. */
 .palco3d { position: relative; background: var(--cena-fundo); color: #f3f6f8; }
